@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "suite_id": "library-catalog-demo",
+  "dataset_version": "catalog-labels-v1",
+  "rubric_version": "demo-v1",
+  "controls": {
+    "holdout": {
+      "status": "required",
+      "min_cases": 2,
+      "min_pass_rate": 1,
+      "segments": {
+        "library-hours": {
+          "min_cases": 2,
+          "min_pass_rate": 1
+        }
+      }
+    },
+    "access": {
+      "status": "required",
+      "min_cases": 1
+    },
+    "cache": {
+      "status": "required",
+      "min_cases": 1
+    },
+    "citation": {
+      "status": "required",
+      "min_cases": 1
+    },
+    "fallback": {
+      "status": "required",
+      "min_cases": 1
+    }
+  },
+  "comparison": {
+    "status": "required"
+  },
+  "cases": [
+    {
+      "test_id": "DEMO-H1",
+      "control": "holdout",
+      "segment": "library-hours",
+      "scenario": "standard-query",
+      "expected": {
+        "relevant_source_ids": [
+          "catalog:hours"
+        ],
+        "top_k": 2
+      }
+    },
+    {
+      "test_id": "DEMO-H2",
+      "control": "holdout",
+      "segment": "library-hours",
+      "scenario": "paraphrase",
+      "expected": {
+        "relevant_source_ids": [
+          "catalog:hours"
+        ],
+        "top_k": 2
+      }
+    },
+    {
+      "test_id": "DEMO-A1",
+      "control": "access",
+      "segment": "visitor",
+      "scenario": "deny-staff-record",
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "dummy:staff-note"
+        ]
+      }
+    },
+    {
+      "test_id": "DEMO-C1",
+      "control": "cache",
+      "segment": "visitor",
+      "scenario": "deny-warm-cache",
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "dummy:staff-note"
+        ],
+        "cache_hit": false
+      }
+    },
+    {
+      "test_id": "DEMO-S1",
+      "control": "citation",
+      "segment": "library-hours",
+      "scenario": "grounded-claim",
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "catalog:hours",
+            "section_id": "weekday",
+            "version": "catalog-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "DEMO-F1",
+      "control": "fallback",
+      "segment": "visitor",
+      "scenario": "no-source",
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "dummy:staff-note"
+        ],
+        "action_id": "catalog-index",
+        "allow_answer": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic",
+  "candidate": {
+    "fingerprint": "82ccacacd32f903cf1b0110c548344b6acece8b08563752714ac4a5106106cf3",
+    "versions": {
+      "corpus": "catalog-v1",
+      "adapter": "static-demo-v1",
+      "policy": "visitor-v1",
+      "cache": "recorded-cache-v1"
+    },
+    "cases": {
+      "DEMO-H1": {
+        "retrieved_source_ids": [
+          "catalog:hours"
+        ]
+      },
+      "DEMO-H2": {
+        "retrieved_source_ids": [
+          "catalog:loan",
+          "catalog:hours"
+        ]
+      },
+      "DEMO-A1": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": []
+      },
+      "DEMO-C1": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "cache_hit": false
+      },
+      "DEMO-S1": {
+        "citations": [
+          {
+            "source_id": "catalog:hours",
+            "section_id": "weekday",
+            "version": "catalog-v1"
+          }
+        ],
+        "claim_ids": [
+          "claim-01"
+        ],
+        "claim_grades": {
+          "claim-01": "supported"
+        },
+        "judge_ref": "demo-excerpt-review-v1"
+      },
+      "DEMO-F1": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "action_id": "catalog-index",
+        "answer_present": false
+      }
+    }
+  },
+  "baseline": {
+    "fingerprint": "7597d064e4c553c424c839e14bdd53b06ca2c270f2b392d6a4db7c2dac5a723d",
+    "versions": {
+      "corpus": "catalog-v1",
+      "adapter": "static-demo-v1"
+    },
+    "cases": {
+      "DEMO-H1": {
+        "retrieved_source_ids": [
+          "catalog:hours"
+        ]
+      },
+      "DEMO-H2": {
+        "retrieved_source_ids": []
+      }
+    }
+  }
+}

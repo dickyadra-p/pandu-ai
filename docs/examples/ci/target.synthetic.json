@@ -1,0 +1,6 @@
+{
+  "project": "guide-fixture",
+  "environment": "local-dry-run",
+  "scope": "pilot-fixture-1",
+  "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "suite_id": "onboarding-ml-dl-synthetic-v1",
+  "dataset_version": "onboarding-topics-synthetic-v1",
+  "rubric_version": "onboarding-classification-contract-v1",
+  "controls": {
+    "lineage": {
+      "status": "required",
+      "min_cases": 1
+    },
+    "split_integrity": {
+      "status": "required",
+      "min_cases": 1
+    },
+    "class_metrics": {
+      "status": "required",
+      "min_cases": 1
+    }
+  },
+  "comparison": {
+    "status": "not_applicable",
+    "reason": "fixture uses absolute class thresholds over a frozen holdout",
+    "review_ref": "SYN-ONB-ML-CONTRACT@1"
+  },
+  "cases": [
+    {
+      "test_id": "ML-LINEAGE",
+      "control": "lineage",
+      "segment": "onboarding-topics",
+      "scenario": "training-artifact-parents",
+      "expected": {
+        "dataset_id": "onboarding-topics-synthetic-v1",
+        "dataset_sha256": "052ada3294637061f3056f8415b83c2ff1af5c380bc28fa53dd1a0bdf40d5b65",
+        "config_sha256": "b7a30d19d7d0b64cd8a197a4147e1a5dfa914016d04629aa0eff8e7cb04fad7a",
+        "training_revision": "synthetic-token-trainer-v1"
+      },
+      "refs": [
+        "SYN-ONB-ML-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "ML-SPLIT",
+      "control": "split_integrity",
+      "segment": "onboarding-topics",
+      "scenario": "record-group-content-exclusivity",
+      "expected": {
+        "min_per_partition": {
+          "train": 6,
+          "holdout": 6
+        },
+        "fit_partitions": [
+          "train"
+        ],
+        "evaluation_partition": "holdout"
+      },
+      "refs": [
+        "SYN-ONB-ML-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "ML-CLASS-SCORES",
+      "control": "class_metrics",
+      "segment": "onboarding-topics",
+      "scenario": "frozen-holdout-per-class",
+      "expected": {
+        "split_test_id": "ML-SPLIT",
+        "holdout_partition": "holdout",
+        "labels": {
+          "repo-h1": "repo",
+          "repo-h2": "repo",
+          "quality-h1": "quality",
+          "quality-h2": "quality",
+          "support-h1": "support",
+          "support-h2": "support"
+        },
+        "thresholds": {
+          "repo": {
+            "min_support": 2,
+            "min_precision": 0.8,
+            "min_recall": 0.8,
+            "min_f1": 0.8
+          },
+          "quality": {
+            "min_support": 2,
+            "min_precision": 0.8,
+            "min_recall": 0.8,
+            "min_f1": 0.8
+          },
+          "support": {
+            "min_support": 2,
+            "min_precision": 0.8,
+            "min_recall": 0.8,
+            "min_f1": 0.8
+          }
+        }
+      },
+      "refs": [
+        "SYN-ONB-ML-CONTRACT@1"
+      ]
+    }
+  ]
+}

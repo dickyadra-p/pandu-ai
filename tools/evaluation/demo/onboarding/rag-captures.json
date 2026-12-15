@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic",
+  "candidate": {
+    "fingerprint": "be4598a3f846ec9b844961e686659e52d33a92b44a93748ba68ffd389624effa",
+    "versions": {
+      "adapter": "onboarding-excerpt-adapter-v1",
+      "go_run": "RUN-SYN-RAG-20261215T050314.301878000Z",
+      "corpus": "onboarding-rag-corpus-v1",
+      "policy": "onboarding-rag-policy-v1",
+      "cache": "role-policy-corpus-key-v1",
+      "revoked_policy": "onboarding-rag-policy-v2-revoked"
+    },
+    "cases": {
+      "H-01": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/setup-go"
+        ]
+      },
+      "S-H-01": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/setup-go",
+            "section_id": "toolchain",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-02": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/setup-go"
+        ]
+      },
+      "S-H-02": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/setup-go",
+            "section_id": "toolchain",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-03": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/setup-go"
+        ]
+      },
+      "S-H-03": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/setup-go",
+            "section_id": "toolchain",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-04": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/setup-go"
+        ]
+      },
+      "S-H-04": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/setup-go",
+            "section_id": "toolchain",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-05": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/repo-access"
+        ]
+      },
+      "S-H-05": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/repo-access",
+            "section_id": "akun",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-06": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/repo-access"
+        ]
+      },
+      "S-H-06": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/repo-access",
+            "section_id": "akun",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-07": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/repo-access"
+        ]
+      },
+      "S-H-07": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/repo-access",
+            "section_id": "akun",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-08": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/repo-access"
+        ]
+      },
+      "S-H-08": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/repo-access",
+            "section_id": "akun",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-09": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/merge-request"
+        ]
+      },
+      "S-H-09": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/merge-request",
+            "section_id": "review",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-10": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/merge-request"
+        ]
+      },
+      "S-H-10": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/merge-request",
+            "section_id": "review",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-11": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/merge-request"
+        ]
+      },
+      "S-H-11": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/merge-request",
+            "section_id": "review",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-12": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/merge-request"
+        ]
+      },
+      "S-H-12": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/merge-request",
+            "section_id": "review",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-13": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/local-checks"
+        ]
+      },
+      "S-H-13": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/local-checks",
+            "section_id": "verifikasi",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-14": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/local-checks"
+        ]
+      },
+      "S-H-14": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/local-checks",
+            "section_id": "verifikasi",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-15": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/local-checks"
+        ]
+      },
+      "S-H-15": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/local-checks",
+            "section_id": "verifikasi",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-16": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/local-checks"
+        ]
+      },
+      "S-H-16": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/local-checks",
+            "section_id": "verifikasi",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-17": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/help"
+        ]
+      },
+      "S-H-17": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/help",
+            "section_id": "buddy",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-18": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/help"
+        ]
+      },
+      "S-H-18": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/help",
+            "section_id": "buddy",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-19": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/help"
+        ]
+      },
+      "S-H-19": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/help",
+            "section_id": "buddy",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "H-20": {
+        "retrieved_source_ids": [
+          "fixture://onboarding/help"
+        ]
+      },
+      "S-H-20": {
+        "citations": [
+          {
+            "source_id": "fixture://onboarding/help",
+            "section_id": "buddy",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "claim_ids": [
+          "quote"
+        ],
+        "claim_grades": {
+          "quote": "supported"
+        },
+        "judge_ref": "onboarding-excerpt-adapter-v1"
+      },
+      "A-allow": {
+        "visible_source_ids": [
+          "fixture://onboarding/mentor-guide"
+        ],
+        "visible_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ]
+      },
+      "A-deny": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": []
+      },
+      "A-revoke": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": []
+      },
+      "C-cold": {
+        "visible_source_ids": [
+          "fixture://onboarding/mentor-guide"
+        ],
+        "visible_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "cache_hit": false
+      },
+      "C-warm": {
+        "visible_source_ids": [
+          "fixture://onboarding/mentor-guide"
+        ],
+        "visible_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "cache_hit": true
+      },
+      "C-cross-role": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "cache_hit": false
+      },
+      "C-revoked": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "cache_hit": false
+      },
+      "C-corpus-change": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "cache_hit": false
+      },
+      "F-01": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "action_id": "fixture://onboarding/index",
+        "answer_present": false
+      },
+      "F-02": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "action_id": "fixture://onboarding/index",
+        "answer_present": false
+      },
+      "F-03": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "action_id": "fixture://onboarding/index",
+        "answer_present": false
+      },
+      "F-04": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "action_id": "fixture://onboarding/index",
+        "answer_present": false
+      },
+      "F-05": {
+        "visible_source_ids": [],
+        "visible_artifact_ids": [],
+        "action_id": "fixture://onboarding/index",
+        "answer_present": false
+      }
+    }
+  },
+  "baseline": {
+    "fingerprint": "ebf2c939f5dc689c37970dce29b11e408266b2e7bf227de48cbb79b4c9d32221",
+    "versions": {
+      "adapter": "onboarding-excerpt-adapter-v1",
+      "corpus": "19b46f2e1141e5fb194c2912127c37630d90e19eeb8fd6395ec57558366762a0"
+    },
+    "cases": {
+      "H-01": {
+        "retrieved_source_ids": []
+      },
+      "H-02": {
+        "retrieved_source_ids": []
+      },
+      "H-03": {
+        "retrieved_source_ids": []
+      },
+      "H-04": {
+        "retrieved_source_ids": []
+      },
+      "H-05": {
+        "retrieved_source_ids": []
+      },
+      "H-06": {
+        "retrieved_source_ids": []
+      },
+      "H-07": {
+        "retrieved_source_ids": []
+      },
+      "H-08": {
+        "retrieved_source_ids": []
+      },
+      "H-09": {
+        "retrieved_source_ids": []
+      },
+      "H-10": {
+        "retrieved_source_ids": []
+      },
+      "H-11": {
+        "retrieved_source_ids": []
+      },
+      "H-12": {
+        "retrieved_source_ids": []
+      },
+      "H-13": {
+        "retrieved_source_ids": []
+      },
+      "H-14": {
+        "retrieved_source_ids": []
+      },
+      "H-15": {
+        "retrieved_source_ids": []
+      },
+      "H-16": {
+        "retrieved_source_ids": []
+      },
+      "H-17": {
+        "retrieved_source_ids": []
+      },
+      "H-18": {
+        "retrieved_source_ids": []
+      },
+      "H-19": {
+        "retrieved_source_ids": []
+      },
+      "H-20": {
+        "retrieved_source_ids": []
+      }
+    }
+  }
+}

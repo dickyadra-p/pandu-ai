@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "key": "g4-current",
+      "id": "SYN-EV-001",
+      "mode": "synthetic",
+      "target": {
+        "project": "guide-fixture",
+        "environment": "local-dry-run",
+        "scope": "pilot-fixture-1",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "Pass",
+      "state": "current",
+      "actor": "fixture-actor-1",
+      "reviewer": "fixture-reviewer",
+      "source_ref": "fixture://release/g4-current",
+      "observed_at": "2026-12-10T08:45:00Z",
+      "expires_at": "2026-12-10T10:00:00Z"
+    },
+    {
+      "key": "required-controls",
+      "id": "SYN-EV-002",
+      "mode": "synthetic",
+      "target": {
+        "project": "guide-fixture",
+        "environment": "local-dry-run",
+        "scope": "pilot-fixture-1",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "Pass",
+      "state": "current",
+      "actor": "fixture-actor-2",
+      "reviewer": "fixture-reviewer",
+      "source_ref": "fixture://release/required-controls",
+      "observed_at": "2026-12-10T08:45:00Z",
+      "expires_at": "2026-12-10T10:00:00Z"
+    },
+    {
+      "key": "target-binding",
+      "id": "SYN-EV-003",
+      "mode": "synthetic",
+      "target": {
+        "project": "guide-fixture",
+        "environment": "local-dry-run",
+        "scope": "pilot-fixture-1",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "Pass",
+      "state": "current",
+      "actor": "fixture-actor-3",
+      "reviewer": "fixture-reviewer",
+      "source_ref": "fixture://release/target-binding",
+      "observed_at": "2026-12-10T08:45:00Z",
+      "expires_at": "2026-12-10T10:00:00Z"
+    },
+    {
+      "key": "recovery-ready",
+      "id": "SYN-EV-004",
+      "mode": "synthetic",
+      "target": {
+        "project": "guide-fixture",
+        "environment": "local-dry-run",
+        "scope": "pilot-fixture-1",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "Pass",
+      "state": "current",
+      "actor": "fixture-actor-4",
+      "reviewer": "fixture-reviewer",
+      "source_ref": "fixture://release/recovery-ready",
+      "observed_at": "2026-12-10T08:45:00Z",
+      "expires_at": "2026-12-10T10:00:00Z"
+    },
+    {
+      "key": "value-ready",
+      "id": "SYN-EV-005",
+      "mode": "synthetic",
+      "target": {
+        "project": "guide-fixture",
+        "environment": "local-dry-run",
+        "scope": "pilot-fixture-1",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "Pass",
+      "state": "current",
+      "actor": "fixture-actor-5",
+      "reviewer": "fixture-reviewer",
+      "source_ref": "fixture://release/value-ready",
+      "observed_at": "2026-12-10T08:45:00Z",
+      "expires_at": "2026-12-10T10:00:00Z"
+    },
+    {
+      "key": "business-release",
+      "id": "SYN-EV-006",
+      "mode": "synthetic",
+      "target": {
+        "project": "guide-fixture",
+        "environment": "local-dry-run",
+        "scope": "pilot-fixture-1",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "Approved",
+      "state": "current",
+      "actor": "fixture-actor-6",
+      "reviewer": "fixture-reviewer",
+      "source_ref": "fixture://release/business-release",
+      "observed_at": "2026-12-10T08:45:00Z",
+      "expires_at": "2026-12-10T10:00:00Z"
+    },
+    {
+      "key": "technical-release",
+      "id": "SYN-EV-007",
+      "mode": "synthetic",
+      "target": {
+        "project": "guide-fixture",
+        "environment": "local-dry-run",
+        "scope": "pilot-fixture-1",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "Approved",
+      "state": "current",
+      "actor": "fixture-actor-7",
+      "reviewer": "fixture-reviewer",
+      "source_ref": "fixture://release/technical-release",
+      "observed_at": "2026-12-10T08:45:00Z",
+      "expires_at": "2026-12-10T10:00:00Z"
+    },
+    {
+      "key": "operator-authorization",
+      "id": "SYN-EV-008",
+      "mode": "synthetic",
+      "target": {
+        "project": "guide-fixture",
+        "environment": "local-dry-run",
+        "scope": "pilot-fixture-1",
+        "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "status": "Approved",
+      "state": "current",
+      "actor": "fixture-actor-8",
+      "reviewer": "fixture-reviewer",
+      "source_ref": "fixture://release/operator-authorization",
+      "observed_at": "2026-12-10T08:45:00Z",
+      "expires_at": "2026-12-10T10:00:00Z"
+    }
+  ]
+}

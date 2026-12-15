@@ -1,0 +1,91 @@
+# Include only after the team has supplied and reviewed the project adapters.
+# All jobs in this reference are hidden until explicitly extended.
+.scaffold_verify:
+  stage: test
+  script:
+    - ./ci/verify_project
+
+.scaffold_evaluate_profiles:
+  stage: test
+  allow_failure: false
+  script:
+    - |
+      set -eu
+      : "${SCAFFOLD_EVAL_PROJECT:?Set SCAFFOLD_EVAL_PROJECT to the approved project manifest}"
+      case "${CI_JOB_ID:-}" in
+        ''|*[!0-9]*) echo "CI_JOB_ID must be numeric" >&2; exit 2 ;;
+      esac
+      mkdir -p out/profile-evaluation
+      python3 -B tools/evaluation/run_selected.py \
+        --project "$SCAFFOLD_EVAL_PROJECT" \
+        --output "out/profile-evaluation/$CI_JOB_ID"
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - out/profile-evaluation/$CI_JOB_ID/REVIEW.md
+      - out/profile-evaluation/$CI_JOB_ID/review.json
+      - out/profile-evaluation/$CI_JOB_ID/gate-target.json
+      - out/profile-evaluation/$CI_JOB_ID/release-target.json
+      - out/profile-evaluation/$CI_JOB_ID/reports/
+
+.scaffold_build_once:
+  stage: build
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  script:
+    - ./ci/build_immutable
+  artifacts:
+    paths: [out/build-receipt.json]
+
+.scaffold_stage_release:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: false
+  environment:
+    name: staging
+  resource_group: scaffold-staging-target
+  interruptible: false
+  script:
+    - ./ci/release_adapter stage
+
+.scaffold_promote_release:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: false
+  environment:
+    name: production
+  resource_group: scaffold-production-target
+  interruptible: false
+  script:
+    - ./ci/release_adapter promote
+
+.scaffold_rollback_staging:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: false
+  environment:
+    name: staging
+  resource_group: scaffold-staging-target
+  interruptible: false
+  script:
+    - ./ci/release_adapter rollback
+
+.scaffold_rollback_production:
+  stage: deploy
+  rules:
+    - if: '$CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      when: manual
+      allow_failure: false
+  environment:
+    name: production
+  resource_group: scaffold-production-target
+  interruptible: false
+  script:
+    - ./ci/release_adapter rollback

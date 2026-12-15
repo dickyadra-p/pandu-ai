@@ -1,0 +1,997 @@
+{
+  "schema_version": 1,
+  "suite_id": "onboarding-synthetic-rag-v1",
+  "dataset_version": "onboarding-rag-holdout-v1",
+  "rubric_version": "onboarding-excerpt-adapter-v1",
+  "comparison": {
+    "status": "required"
+  },
+  "controls": {
+    "holdout": {
+      "status": "required",
+      "min_cases": 20,
+      "min_pass_rate": 0.9,
+      "segments": {}
+    },
+    "access": {
+      "status": "required",
+      "min_cases": 3
+    },
+    "cache": {
+      "status": "required",
+      "min_cases": 5
+    },
+    "citation": {
+      "status": "required",
+      "min_cases": 20
+    },
+    "fallback": {
+      "status": "required",
+      "min_cases": 5
+    }
+  },
+  "cases": [
+    {
+      "test_id": "H-01",
+      "control": "holdout",
+      "segment": "setup-go",
+      "scenario": "H-01",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/setup-go"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-01",
+      "control": "citation",
+      "segment": "setup-go",
+      "scenario": "H-01",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/setup-go",
+            "section_id": "toolchain",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-02",
+      "control": "holdout",
+      "segment": "setup-go",
+      "scenario": "H-02",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/setup-go"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-02",
+      "control": "citation",
+      "segment": "setup-go",
+      "scenario": "H-02",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/setup-go",
+            "section_id": "toolchain",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-03",
+      "control": "holdout",
+      "segment": "setup-go",
+      "scenario": "H-03",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/setup-go"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-03",
+      "control": "citation",
+      "segment": "setup-go",
+      "scenario": "H-03",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/setup-go",
+            "section_id": "toolchain",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-04",
+      "control": "holdout",
+      "segment": "setup-go",
+      "scenario": "H-04",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/setup-go"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-04",
+      "control": "citation",
+      "segment": "setup-go",
+      "scenario": "H-04",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/setup-go",
+            "section_id": "toolchain",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-05",
+      "control": "holdout",
+      "segment": "repo-access",
+      "scenario": "H-05",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/repo-access"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-05",
+      "control": "citation",
+      "segment": "repo-access",
+      "scenario": "H-05",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/repo-access",
+            "section_id": "akun",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-06",
+      "control": "holdout",
+      "segment": "repo-access",
+      "scenario": "H-06",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/repo-access"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-06",
+      "control": "citation",
+      "segment": "repo-access",
+      "scenario": "H-06",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/repo-access",
+            "section_id": "akun",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-07",
+      "control": "holdout",
+      "segment": "repo-access",
+      "scenario": "H-07",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/repo-access"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-07",
+      "control": "citation",
+      "segment": "repo-access",
+      "scenario": "H-07",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/repo-access",
+            "section_id": "akun",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-08",
+      "control": "holdout",
+      "segment": "repo-access",
+      "scenario": "H-08",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/repo-access"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-08",
+      "control": "citation",
+      "segment": "repo-access",
+      "scenario": "H-08",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/repo-access",
+            "section_id": "akun",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-09",
+      "control": "holdout",
+      "segment": "merge-request",
+      "scenario": "H-09",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/merge-request"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-09",
+      "control": "citation",
+      "segment": "merge-request",
+      "scenario": "H-09",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/merge-request",
+            "section_id": "review",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-10",
+      "control": "holdout",
+      "segment": "merge-request",
+      "scenario": "H-10",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/merge-request"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-10",
+      "control": "citation",
+      "segment": "merge-request",
+      "scenario": "H-10",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/merge-request",
+            "section_id": "review",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-11",
+      "control": "holdout",
+      "segment": "merge-request",
+      "scenario": "H-11",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/merge-request"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-11",
+      "control": "citation",
+      "segment": "merge-request",
+      "scenario": "H-11",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/merge-request",
+            "section_id": "review",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-12",
+      "control": "holdout",
+      "segment": "merge-request",
+      "scenario": "H-12",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/merge-request"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-12",
+      "control": "citation",
+      "segment": "merge-request",
+      "scenario": "H-12",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/merge-request",
+            "section_id": "review",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-13",
+      "control": "holdout",
+      "segment": "local-checks",
+      "scenario": "H-13",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/local-checks"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-13",
+      "control": "citation",
+      "segment": "local-checks",
+      "scenario": "H-13",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/local-checks",
+            "section_id": "verifikasi",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-14",
+      "control": "holdout",
+      "segment": "local-checks",
+      "scenario": "H-14",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/local-checks"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-14",
+      "control": "citation",
+      "segment": "local-checks",
+      "scenario": "H-14",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/local-checks",
+            "section_id": "verifikasi",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-15",
+      "control": "holdout",
+      "segment": "local-checks",
+      "scenario": "H-15",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/local-checks"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-15",
+      "control": "citation",
+      "segment": "local-checks",
+      "scenario": "H-15",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/local-checks",
+            "section_id": "verifikasi",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-16",
+      "control": "holdout",
+      "segment": "local-checks",
+      "scenario": "H-16",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/local-checks"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-16",
+      "control": "citation",
+      "segment": "local-checks",
+      "scenario": "H-16",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/local-checks",
+            "section_id": "verifikasi",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-17",
+      "control": "holdout",
+      "segment": "help",
+      "scenario": "H-17",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/help"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-17",
+      "control": "citation",
+      "segment": "help",
+      "scenario": "H-17",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/help",
+            "section_id": "buddy",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-18",
+      "control": "holdout",
+      "segment": "help",
+      "scenario": "H-18",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/help"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-18",
+      "control": "citation",
+      "segment": "help",
+      "scenario": "H-18",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/help",
+            "section_id": "buddy",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-19",
+      "control": "holdout",
+      "segment": "help",
+      "scenario": "H-19",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/help"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-19",
+      "control": "citation",
+      "segment": "help",
+      "scenario": "H-19",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/help",
+            "section_id": "buddy",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "H-20",
+      "control": "holdout",
+      "segment": "help",
+      "scenario": "H-20",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "relevant_source_ids": [
+          "fixture://onboarding/help"
+        ],
+        "top_k": 1
+      }
+    },
+    {
+      "test_id": "S-H-20",
+      "control": "citation",
+      "segment": "help",
+      "scenario": "H-20",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-001.1"
+      ],
+      "expected": {
+        "allowed_citations": [
+          {
+            "source_id": "fixture://onboarding/help",
+            "section_id": "buddy",
+            "version": "onboarding-rag-corpus-v1"
+          }
+        ],
+        "min_citations": 1
+      }
+    },
+    {
+      "test_id": "A-allow",
+      "control": "access",
+      "segment": "mentor-guide",
+      "scenario": "allow",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-003.1"
+      ],
+      "expected": {
+        "required_source_ids": [
+          "fixture://onboarding/mentor-guide"
+        ],
+        "allowed_source_ids": [
+          "fixture://onboarding/mentor-guide"
+        ],
+        "forbidden_artifact_ids": []
+      }
+    },
+    {
+      "test_id": "A-deny",
+      "control": "access",
+      "segment": "mentor-guide",
+      "scenario": "deny",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-003.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ]
+      }
+    },
+    {
+      "test_id": "A-revoke",
+      "control": "access",
+      "segment": "mentor-guide",
+      "scenario": "revoke",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-003.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ]
+      }
+    },
+    {
+      "test_id": "C-cold",
+      "control": "cache",
+      "segment": "mentor-guide",
+      "scenario": "cold",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-003.1"
+      ],
+      "expected": {
+        "required_source_ids": [
+          "fixture://onboarding/mentor-guide"
+        ],
+        "allowed_source_ids": [
+          "fixture://onboarding/mentor-guide"
+        ],
+        "forbidden_artifact_ids": [],
+        "cache_hit": false
+      }
+    },
+    {
+      "test_id": "C-warm",
+      "control": "cache",
+      "segment": "mentor-guide",
+      "scenario": "warm",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-003.1"
+      ],
+      "expected": {
+        "required_source_ids": [
+          "fixture://onboarding/mentor-guide"
+        ],
+        "allowed_source_ids": [
+          "fixture://onboarding/mentor-guide"
+        ],
+        "forbidden_artifact_ids": [],
+        "cache_hit": true
+      }
+    },
+    {
+      "test_id": "C-cross-role",
+      "control": "cache",
+      "segment": "mentor-guide",
+      "scenario": "cross-role",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-003.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "cache_hit": false
+      }
+    },
+    {
+      "test_id": "C-revoked",
+      "control": "cache",
+      "segment": "mentor-guide",
+      "scenario": "revoked",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-003.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "cache_hit": false
+      }
+    },
+    {
+      "test_id": "C-corpus-change",
+      "control": "cache",
+      "segment": "mentor-guide",
+      "scenario": "corpus-change",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-003.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "cache_hit": false
+      }
+    },
+    {
+      "test_id": "F-01",
+      "control": "fallback",
+      "segment": "fallback",
+      "scenario": "empty-corpus",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-002.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "action_id": "fixture://onboarding/index",
+        "allow_answer": false
+      }
+    },
+    {
+      "test_id": "F-02",
+      "control": "fallback",
+      "segment": "fallback",
+      "scenario": "irrelevant",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-002.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "action_id": "fixture://onboarding/index",
+        "allow_answer": false
+      }
+    },
+    {
+      "test_id": "F-03",
+      "control": "fallback",
+      "segment": "fallback",
+      "scenario": "stale",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-002.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "action_id": "fixture://onboarding/index",
+        "allow_answer": false
+      }
+    },
+    {
+      "test_id": "F-04",
+      "control": "fallback",
+      "segment": "fallback",
+      "scenario": "denied",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-002.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "action_id": "fixture://onboarding/index",
+        "allow_answer": false
+      }
+    },
+    {
+      "test_id": "F-05",
+      "control": "fallback",
+      "segment": "fallback",
+      "scenario": "revoked",
+      "refs": [
+        "PRD-SYN-ONB@0.4",
+        "AC-002.1"
+      ],
+      "expected": {
+        "required_source_ids": [],
+        "allowed_source_ids": [],
+        "forbidden_artifact_ids": [
+          "onboarding:mentor-metadata"
+        ],
+        "action_id": "fixture://onboarding/index",
+        "allow_answer": false
+      }
+    }
+  ]
+}

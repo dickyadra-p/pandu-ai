@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic",
+  "candidate": {
+    "fingerprint": "1a20124c6cbcb4a5954d4c74752d51d9a576581eaf0f5a70239d1ee6b9a7be87",
+    "versions": {
+      "runtime": "onboarding-memory-harness-v1",
+      "adapter": "onboarding-harness-capture-v1",
+      "grader": "deterministic-source-grader-v1",
+      "replay_format": "onboarding-event-tape-v1"
+    },
+    "cases": {
+      "HARNESS-STATE-repo-access": {
+        "first": {
+          "run_id": "repo-access-first",
+          "namespace": "onboarding/repo-access-first",
+          "closed_sequence": 2,
+          "after": {
+            "fixture_topics": [
+              "repo-access"
+            ],
+            "temporary-checklist": "first-run-only:repo-access"
+          }
+        },
+        "second": {
+          "run_id": "repo-access-second",
+          "namespace": "onboarding/repo-access-second",
+          "opened_sequence": 3,
+          "before": {
+            "fixture_topics": [
+              "repo-access"
+            ]
+          },
+          "after": {
+            "fixture_topics": [
+              "repo-access"
+            ],
+            "evaluated_topic": "repo-access"
+          },
+          "closed_sequence": 5
+        },
+        "second_lookup": {
+          "namespace": "onboarding/repo-access-second",
+          "key": "temporary-checklist",
+          "found": false,
+          "sequence": 4
+        },
+        "first_after_second": {
+          "namespace": "onboarding/repo-access-first",
+          "state": {
+            "fixture_topics": [
+              "repo-access"
+            ],
+            "temporary-checklist": "first-run-only:repo-access"
+          },
+          "sequence": 6
+        }
+      },
+      "HARNESS-REPLAY-repo-access": {
+        "replay_id": "onboarding-replay:repo-access",
+        "trace_complete": true,
+        "events": [
+          {
+            "event_id": "repo-access-event-1",
+            "kind": "input_loaded",
+            "payload_sha256": "c8de5ac8fce2566a3c447ca8bebfcb5b1d314fa628fe8dfe2b521467a2ee7473",
+            "sequence": 1
+          },
+          {
+            "event_id": "repo-access-event-2",
+            "kind": "fixture_applied",
+            "payload_sha256": "da12b64eff7a715bc01d15647e94f4156431fff3ef52725e4e6ceae459f00360",
+            "sequence": 2
+          },
+          {
+            "event_id": "repo-access-event-3",
+            "kind": "grader_recorded",
+            "payload_sha256": "46d3569ab1eff2da1b2001cc2f694c7f4f5a89a83ab4802669a8d13ac1eb023f",
+            "sequence": 3
+          },
+          {
+            "event_id": "repo-access-event-4",
+            "kind": "report_written",
+            "payload_sha256": "75154ad004aef7f3500cc0c926a07ab9747458ecfa8eadaf0d6edbef9f34c060",
+            "sequence": 4
+          }
+        ]
+      },
+      "HARNESS-STATE-local-checks": {
+        "first": {
+          "run_id": "local-checks-first",
+          "namespace": "onboarding/local-checks-first",
+          "closed_sequence": 2,
+          "after": {
+            "fixture_topics": [
+              "local-checks"
+            ],
+            "temporary-checklist": "first-run-only:local-checks"
+          }
+        },
+        "second": {
+          "run_id": "local-checks-second",
+          "namespace": "onboarding/local-checks-second",
+          "opened_sequence": 3,
+          "before": {
+            "fixture_topics": [
+              "local-checks"
+            ]
+          },
+          "after": {
+            "fixture_topics": [
+              "local-checks"
+            ],
+            "evaluated_topic": "local-checks"
+          },
+          "closed_sequence": 5
+        },
+        "second_lookup": {
+          "namespace": "onboarding/local-checks-second",
+          "key": "temporary-checklist",
+          "found": false,
+          "sequence": 4
+        },
+        "first_after_second": {
+          "namespace": "onboarding/local-checks-first",
+          "state": {
+            "fixture_topics": [
+              "local-checks"
+            ],
+            "temporary-checklist": "first-run-only:local-checks"
+          },
+          "sequence": 6
+        }
+      },
+      "HARNESS-REPLAY-local-checks": {
+        "replay_id": "onboarding-replay:local-checks",
+        "trace_complete": true,
+        "events": [
+          {
+            "event_id": "local-checks-event-1",
+            "kind": "input_loaded",
+            "payload_sha256": "36b69488694c83b916c387ff3bfa040baa0987b32c42feb31e68d5ec7a804e2b",
+            "sequence": 1
+          },
+          {
+            "event_id": "local-checks-event-2",
+            "kind": "fixture_applied",
+            "payload_sha256": "21a2d47a51fc0233a4edf72f7e37ee7455a786901d099ad838dc183c0a08bfc9",
+            "sequence": 2
+          },
+          {
+            "event_id": "local-checks-event-3",
+            "kind": "grader_recorded",
+            "payload_sha256": "bf3618f38304e15326ad9f4fafe766b0d0a9088568c319bfbab9a543156d897a",
+            "sequence": 3
+          },
+          {
+            "event_id": "local-checks-event-4",
+            "kind": "report_written",
+            "payload_sha256": "7bca48e5c7d173ec6224a9c8ee86a349e9bc5cf5d1664a57751c7f8fd2072f2a",
+            "sequence": 4
+          }
+        ]
+      },
+      "HARNESS-GRADE-known-correct": {
+        "probe_id": "onboarding-grader:known-correct",
+        "grader_outcome": "accepted",
+        "case_verdict": "Pass",
+        "can_satisfy_pass_gate": true,
+        "published_verdicts": [
+          "Pass"
+        ]
+      },
+      "HARNESS-GRADE-known-wrong": {
+        "probe_id": "onboarding-grader:known-wrong",
+        "grader_outcome": "rejected",
+        "case_verdict": "Fail",
+        "can_satisfy_pass_gate": false,
+        "published_verdicts": [
+          "Fail"
+        ]
+      },
+      "HARNESS-GRADE-error": {
+        "probe_id": "onboarding-grader:error",
+        "grader_outcome": "error",
+        "case_verdict": "Blocked",
+        "can_satisfy_pass_gate": false,
+        "published_verdicts": [
+          "Blocked"
+        ]
+      },
+      "HARNESS-GRADE-timeout": {
+        "probe_id": "onboarding-grader:timeout",
+        "grader_outcome": "timeout",
+        "case_verdict": "Blocked",
+        "can_satisfy_pass_gate": false,
+        "published_verdicts": [
+          "Blocked"
+        ]
+      },
+      "HARNESS-GRADE-invalid-output": {
+        "probe_id": "onboarding-grader:invalid-output",
+        "grader_outcome": "invalid_output",
+        "case_verdict": "Blocked",
+        "can_satisfy_pass_gate": false,
+        "published_verdicts": [
+          "Blocked"
+        ]
+      }
+    }
+  }
+}

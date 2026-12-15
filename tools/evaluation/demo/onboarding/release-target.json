@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic",
+  "project": "onboarding-synthetic-profile-demo",
+  "environment": "local-dry-run",
+  "scope": "read-only-search-with-embedding-and-replay-fixture",
+  "release_kind": "pilot",
+  "active_profiles": [
+    "PROF-RAG"
+  ],
+  "required_suites": {
+    "rag": {
+      "fingerprint": "be4598a3f846ec9b844961e686659e52d33a92b44a93748ba68ffd389624effa",
+      "suite_sha256": "eb35d010dedebb95356cfae18f7de235954b6e1a491b7ca7299cc54d8ed070a5",
+      "reason": "Pencarian panduan berlabel dan kontrol akses PROF-RAG."
+    },
+    "inference": {
+      "fingerprint": "1ac3c5d12467a2c871f1b4ab9e8a92faab787601b2a38dc87df051b5da074330",
+      "suite_sha256": "d674c499a2137930c9257971a4bddfaada7df7ad39b8e2bf444848be6bf707c4",
+      "reason": "Varian fixture serving embedding onboarding."
+    },
+    "harness": {
+      "fingerprint": "1a20124c6cbcb4a5954d4c74752d51d9a576581eaf0f5a70239d1ee6b9a7be87",
+      "suite_sha256": "3880ed07d807ec724ac72c19c71d3ce75a58d4d93cc6e0362f0aeb4d2ff44775",
+      "reason": "Replay dan pemisahan state pada workflow evaluasi onboarding."
+    }
+  }
+}

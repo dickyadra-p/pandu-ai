@@ -1,0 +1,63 @@
+{
+  "stages": [
+    "validate",
+    "package",
+    "deploy",
+    "verify",
+    "rollback"
+  ],
+  "verify_mr": {
+    "stage": "validate",
+    "script": [
+      "sh ci.sh check"
+    ]
+  },
+  "package_candidate": {
+    "stage": "package",
+    "needs": [
+      "verify_mr"
+    ],
+    "script": [
+      "sh ci.sh build"
+    ],
+    "artifacts": {
+      "paths": [
+        "out/search"
+      ]
+    }
+  },
+  "deploy_fixture": {
+    "stage": "deploy",
+    "needs": [
+      "package_candidate"
+    ],
+    "when": "manual",
+    "environment": {
+      "name": "local-dry-run"
+    },
+    "resource_group": "onboarding-dry-run",
+    "script": [
+      "\"$FIXTURE_PYTHON\" \"$FIXTURE_CD\" deploy"
+    ]
+  },
+  "smoke_fixture": {
+    "stage": "verify",
+    "needs": [
+      "deploy_fixture"
+    ],
+    "script": [
+      "\"$FIXTURE_PYTHON\" \"$FIXTURE_CD\" smoke"
+    ]
+  },
+  "rollback_fixture": {
+    "stage": "rollback",
+    "when": "manual",
+    "environment": {
+      "name": "local-dry-run"
+    },
+    "resource_group": "onboarding-dry-run",
+    "script": [
+      "\"$FIXTURE_PYTHON\" \"$FIXTURE_CD\" rollback"
+    ]
+  }
+}

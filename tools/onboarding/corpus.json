@@ -1,0 +1,8 @@
+[
+  {"queries":["setup go","versi go","persiapan laptop","toolchain lokal"],"title":"Setup Go","source":"fixture://onboarding/setup-go","allowed":true},
+  {"queries":["akses repo","akses gitlab","repo pertama","akun git"],"title":"Akses repositori","source":"fixture://onboarding/repo-access","allowed":true},
+  {"queries":["buat mr","review kode","format mr","reviewer"],"title":"Merge request","source":"fixture://onboarding/merge-request","allowed":true},
+  {"queries":["jalanin test","unit test","cek linter","uji lokal"],"title":"Pemeriksaan lokal","source":"fixture://onboarding/local-checks","allowed":true},
+  {"queries":["minta bantuan","channel engineering","buddy onboarding","jam onboarding"],"title":"Bantuan onboarding","source":"fixture://onboarding/help","allowed":true},
+  {"queries":["arsip privat"],"title":"Arsip terbatas","source":"fixture://restricted/archive","allowed":false}
+]

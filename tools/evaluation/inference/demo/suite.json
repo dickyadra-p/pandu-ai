@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "suite_id": "onboarding-inference-synthetic-v1",
+  "dataset_version": "onboarding-queries-v1",
+  "rubric_version": "onboarding-embedding-contract-v1",
+  "controls": {
+    "model_version": {
+      "status": "required",
+      "min_cases": 2
+    },
+    "schema": {
+      "status": "required",
+      "min_cases": 2
+    },
+    "output_tolerance": {
+      "status": "required",
+      "min_cases": 2
+    }
+  },
+  "comparison": {
+    "status": "not_applicable",
+    "reason": "Fixture smoke compares against frozen golden vectors",
+    "review_ref": "SYN-ONB-INF-CONTRACT@1"
+  },
+  "cases": [
+    {
+      "test_id": "INF-VERSION-repo-access",
+      "control": "model_version",
+      "segment": "repo-access",
+      "scenario": "observed-serving-version",
+      "expected": {
+        "effective_model": {
+          "name": "onboarding-embed",
+          "version": "1.0.0"
+        }
+      },
+      "refs": [
+        "SYN-ONB-INF-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "INF-SCHEMA-repo-access",
+      "control": "schema",
+      "segment": "repo-access",
+      "scenario": "request-and-response-contract",
+      "expected": {
+        "request_schema": {
+          "type": "object",
+          "required": [
+            "query"
+          ],
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "response_schema": {
+          "type": "object",
+          "required": [
+            "embedding",
+            "dtype"
+          ],
+          "properties": {
+            "embedding": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "dtype": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "refs": [
+        "SYN-ONB-INF-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "INF-NUMERIC-repo-access",
+      "control": "output_tolerance",
+      "segment": "repo-access",
+      "scenario": "embedding-coordinate-tolerance",
+      "expected": {
+        "response_path": [
+          "embedding"
+        ],
+        "reference": [
+          0.75,
+          0.25,
+          0.25
+        ],
+        "atol": 0.001,
+        "rtol": 0.01
+      },
+      "refs": [
+        "SYN-ONB-INF-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "INF-VERSION-local-checks",
+      "control": "model_version",
+      "segment": "local-checks",
+      "scenario": "observed-serving-version",
+      "expected": {
+        "effective_model": {
+          "name": "onboarding-embed",
+          "version": "1.0.0"
+        }
+      },
+      "refs": [
+        "SYN-ONB-INF-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "INF-SCHEMA-local-checks",
+      "control": "schema",
+      "segment": "local-checks",
+      "scenario": "request-and-response-contract",
+      "expected": {
+        "request_schema": {
+          "type": "object",
+          "required": [
+            "query"
+          ],
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "response_schema": {
+          "type": "object",
+          "required": [
+            "embedding",
+            "dtype"
+          ],
+          "properties": {
+            "embedding": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "dtype": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "refs": [
+        "SYN-ONB-INF-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "INF-NUMERIC-local-checks",
+      "control": "output_tolerance",
+      "segment": "local-checks",
+      "scenario": "embedding-coordinate-tolerance",
+      "expected": {
+        "response_path": [
+          "embedding"
+        ],
+        "reference": [
+          0.25,
+          0.75,
+          0.25
+        ],
+        "atol": 0.001,
+        "rtol": 0.01
+      },
+      "refs": [
+        "SYN-ONB-INF-CONTRACT@1"
+      ]
+    }
+  ]
+}

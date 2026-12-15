@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "suite_id": "onboarding-harness-synthetic-v1",
+  "dataset_version": "onboarding-harness-cases-v1",
+  "rubric_version": "onboarding-harness-contract-v1",
+  "controls": {
+    "state_isolation": {
+      "status": "required",
+      "min_cases": 2
+    },
+    "replay_order": {
+      "status": "required",
+      "min_cases": 2
+    },
+    "grader_failure": {
+      "status": "required",
+      "min_cases": 5
+    }
+  },
+  "comparison": {
+    "status": "not_applicable",
+    "reason": "fixture checks frozen harness invariants",
+    "review_ref": "SYN-ONB-HARNESS-CONTRACT@1"
+  },
+  "cases": [
+    {
+      "test_id": "HARNESS-STATE-repo-access",
+      "control": "state_isolation",
+      "segment": "repo-access",
+      "scenario": "sequential-runs-with-marker",
+      "expected": {
+        "first_run_id": "repo-access-first",
+        "second_run_id": "repo-access-second",
+        "marker_key": "temporary-checklist",
+        "marker_value": "first-run-only:repo-access",
+        "second_seed": {
+          "fixture_topics": [
+            "repo-access"
+          ]
+        }
+      },
+      "refs": [
+        "SYN-ONB-HARNESS-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "HARNESS-REPLAY-repo-access",
+      "control": "replay_order",
+      "segment": "repo-access",
+      "scenario": "ordered-complete-replay",
+      "expected": {
+        "replay_id": "onboarding-replay:repo-access",
+        "events": [
+          {
+            "event_id": "repo-access-event-1",
+            "kind": "input_loaded",
+            "payload_sha256": "c8de5ac8fce2566a3c447ca8bebfcb5b1d314fa628fe8dfe2b521467a2ee7473"
+          },
+          {
+            "event_id": "repo-access-event-2",
+            "kind": "fixture_applied",
+            "payload_sha256": "da12b64eff7a715bc01d15647e94f4156431fff3ef52725e4e6ceae459f00360"
+          },
+          {
+            "event_id": "repo-access-event-3",
+            "kind": "grader_recorded",
+            "payload_sha256": "46d3569ab1eff2da1b2001cc2f694c7f4f5a89a83ab4802669a8d13ac1eb023f"
+          },
+          {
+            "event_id": "repo-access-event-4",
+            "kind": "report_written",
+            "payload_sha256": "75154ad004aef7f3500cc0c926a07ab9747458ecfa8eadaf0d6edbef9f34c060"
+          }
+        ]
+      },
+      "refs": [
+        "SYN-ONB-HARNESS-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "HARNESS-STATE-local-checks",
+      "control": "state_isolation",
+      "segment": "local-checks",
+      "scenario": "sequential-runs-with-marker",
+      "expected": {
+        "first_run_id": "local-checks-first",
+        "second_run_id": "local-checks-second",
+        "marker_key": "temporary-checklist",
+        "marker_value": "first-run-only:local-checks",
+        "second_seed": {
+          "fixture_topics": [
+            "local-checks"
+          ]
+        }
+      },
+      "refs": [
+        "SYN-ONB-HARNESS-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "HARNESS-REPLAY-local-checks",
+      "control": "replay_order",
+      "segment": "local-checks",
+      "scenario": "ordered-complete-replay",
+      "expected": {
+        "replay_id": "onboarding-replay:local-checks",
+        "events": [
+          {
+            "event_id": "local-checks-event-1",
+            "kind": "input_loaded",
+            "payload_sha256": "36b69488694c83b916c387ff3bfa040baa0987b32c42feb31e68d5ec7a804e2b"
+          },
+          {
+            "event_id": "local-checks-event-2",
+            "kind": "fixture_applied",
+            "payload_sha256": "21a2d47a51fc0233a4edf72f7e37ee7455a786901d099ad838dc183c0a08bfc9"
+          },
+          {
+            "event_id": "local-checks-event-3",
+            "kind": "grader_recorded",
+            "payload_sha256": "bf3618f38304e15326ad9f4fafe766b0d0a9088568c319bfbab9a543156d897a"
+          },
+          {
+            "event_id": "local-checks-event-4",
+            "kind": "report_written",
+            "payload_sha256": "7bca48e5c7d173ec6224a9c8ee86a349e9bc5cf5d1664a57751c7f8fd2072f2a"
+          }
+        ]
+      },
+      "refs": [
+        "SYN-ONB-HARNESS-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "HARNESS-GRADE-known-correct",
+      "control": "grader_failure",
+      "segment": "grader",
+      "scenario": "known-correct",
+      "expected": {
+        "probe_id": "onboarding-grader:known-correct",
+        "grader_outcome": "accepted"
+      },
+      "refs": [
+        "SYN-ONB-HARNESS-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "HARNESS-GRADE-known-wrong",
+      "control": "grader_failure",
+      "segment": "grader",
+      "scenario": "known-wrong",
+      "expected": {
+        "probe_id": "onboarding-grader:known-wrong",
+        "grader_outcome": "rejected"
+      },
+      "refs": [
+        "SYN-ONB-HARNESS-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "HARNESS-GRADE-error",
+      "control": "grader_failure",
+      "segment": "grader",
+      "scenario": "error",
+      "expected": {
+        "probe_id": "onboarding-grader:error",
+        "grader_outcome": "error"
+      },
+      "refs": [
+        "SYN-ONB-HARNESS-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "HARNESS-GRADE-timeout",
+      "control": "grader_failure",
+      "segment": "grader",
+      "scenario": "timeout",
+      "expected": {
+        "probe_id": "onboarding-grader:timeout",
+        "grader_outcome": "timeout"
+      },
+      "refs": [
+        "SYN-ONB-HARNESS-CONTRACT@1"
+      ]
+    },
+    {
+      "test_id": "HARNESS-GRADE-invalid-output",
+      "control": "grader_failure",
+      "segment": "grader",
+      "scenario": "invalid-output",
+      "expected": {
+        "probe_id": "onboarding-grader:invalid-output",
+        "grader_outcome": "invalid_output"
+      },
+      "refs": [
+        "SYN-ONB-HARNESS-CONTRACT@1"
+      ]
+    }
+  ]
+}

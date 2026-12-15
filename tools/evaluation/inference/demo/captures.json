@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic",
+  "candidate": {
+    "fingerprint": "1ac3c5d12467a2c871f1b4ab9e8a92faab787601b2a38dc87df051b5da074330",
+    "versions": {
+      "adapter": "onboarding-capture-v1",
+      "runtime": "deterministic-embedding-stub-v1"
+    },
+    "cases": {
+      "INF-VERSION-repo-access": {
+        "effective_model": {
+          "name": "onboarding-embed",
+          "version": "1.0.0"
+        }
+      },
+      "INF-SCHEMA-repo-access": {
+        "request": {
+          "query": "Panduan akses repositori GitLab"
+        },
+        "response": {
+          "embedding": [
+            0.752,
+            0.25,
+            0.25
+          ],
+          "dtype": "float32"
+        }
+      },
+      "INF-NUMERIC-repo-access": {
+        "response": {
+          "embedding": [
+            0.752,
+            0.25,
+            0.25
+          ],
+          "dtype": "float32"
+        }
+      },
+      "INF-VERSION-local-checks": {
+        "effective_model": {
+          "name": "onboarding-embed",
+          "version": "1.0.0"
+        }
+      },
+      "INF-SCHEMA-local-checks": {
+        "request": {
+          "query": "Panduan unit test dan linter"
+        },
+        "response": {
+          "embedding": [
+            0.25,
+            0.752,
+            0.25
+          ],
+          "dtype": "float32"
+        }
+      },
+      "INF-NUMERIC-local-checks": {
+        "response": {
+          "embedding": [
+            0.25,
+            0.752,
+            0.25
+          ],
+          "dtype": "float32"
+        }
+      }
+    }
+  }
+}

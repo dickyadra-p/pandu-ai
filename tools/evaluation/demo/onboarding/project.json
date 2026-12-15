@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "target": "release-target.json",
+  "target_revision": "sha256:dbf3b30f559698a887c1c9e8394da578506f4dd094a6a23a9f785497caba2227",
+  "inputs": {
+    "rag": {
+      "suite": "rag-suite.json",
+      "captures": "rag-captures.json",
+      "captures_sha256": "a00effdcb02d989487d8066341c2391419e3857a24836680d49453356af56556"
+    },
+    "inference": {
+      "suite": "../../inference/demo/suite.json",
+      "captures": "../../inference/demo/captures.json",
+      "captures_sha256": "1f20cc834d889ff9ce8d5d43880967628d9b831c67e895e9b6dcddb4d8bbfc55"
+    },
+    "harness": {
+      "suite": "../../harness/demo/suite.json",
+      "captures": "../../harness/demo/captures.json",
+      "captures_sha256": "5898bf87060a3d6b2c2dd9d07e5e97575f202375ddb02371644ccad7e0f2f434"
+    }
+  }
+}
