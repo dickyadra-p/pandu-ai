@@ -1,65 +1,65 @@
-# Scaffold AI Governance SiCepat
+# Pandu AI
 
-> Versi 0.6.0 P1 · Paket final scaffold. Gunakan nama, target, persetujuan dan bukti dari proyek yang mengadopsinya.
+**Panduan Proyek AI SiCepat · Versi 0.6.0 P1**
 
-Untuk repo yang akan mengadopsi scaffold, mulai dari [checklist adopsi proyek](docs/governance/PROJECT_ADOPTION_CHECKLIST.md). Checklist menautkan pemilihan profil, handoff SOP PRD dan Intent–Plan, verifikasi GitLab, serta review G4/G5.
-Bukti Pass, Hold dan No-Go onboarding sudah dibundel bersama [laporan runner GitLab resmi](docs/examples/ci/official-runner/Hasil-Uji-Runner-GitLab-Resmi-Profile-Eval-301867.md).
+Scaffold untuk tim SiCepat yang membangun atau mengadopsi proyek AI. Repo ini menyediakan template Markdown, prompt untuk menyesuaikan template, dan alat untuk menyiapkan bukti rilis. Alurnya menghubungkan kebutuhan bisnis di PRD SiCepat dengan Intent–Plan Context Circuit, perubahan di PR, hasil evaluasi, dan keputusan Go/No-Go. [Checklist adopsi](docs/governance/PROJECT_ADOPTION_CHECKLIST.md)
 
-## Kepemilikan repo
+## Mulai di sini
 
-| Komponen | Dikelola di |
-| --- | --- |
-| Template, prompt, profil kontrol, kontrak bukti dan runner evaluasi offline | Repo scaffold ini |
-| Skill `sicepat-testing`, workflow tes yang dibawanya, dan distribusi skill | Lane skill testing. Proyek dapat merujuk laporan tes dari lane itu sebagai bukti dengan versi dan scope yang tercatat. |
-| CLI, workspace dan record Intent–Plan native | Context Circuit. Scaffold menyimpan rujukan versi, keputusan, dan bukti handoff di dokumen proyek. [Kontrak integrasi](docs/governance/INTEGRATION.md) |
+Jika ingin melihat cara bukti dibuat, jalankan demo chatbot onboarding dari root repo dengan Python 3.9 atau lebih baru. Runner membaca fixture lokal dan menulis hasil evaluasi RAG dalam JSON. [Demo RAG offline](docs/examples/RAG_EVAL_OFFLINE.md)
 
-Untuk simulasi G1–G5, berikan fixture Context Circuit yang dipin sebagai input eksternal. Runner evaluasi profil bisa dijalankan tanpa fixture atau CLI tersebut. [Dry run G1–G5](docs/examples/DRY_RUN_OFFLINE.md) · [Dry run profil](docs/examples/PROJECT_EVAL_OFFLINE.md)
+```sh
+demo_dir="$(mktemp -d)"
+python3 tools/evaluation/rag/run.py --output "$demo_dir/rag-demo.json"
+```
 
-## Review scaffold
+Untuk memakai scaffold pada proyek sendiri, ikuti urutan ini.
 
-Buka [workflow dan persetujuan](docs/governance/WORKFLOW.md) untuk meninjau alur tim, lalu baca [integrasi PRD dan Context Circuit](docs/governance/INTEGRATION.md) dan lihat [katalog prompt per dokumen](docs/prompts/INDEX.md) untuk mencocokkan template dengan promptnya. [Contoh sintetis](docs/examples/SYNTHETIC_WALKTHROUGH.md) memperlihatkan cara satu kebutuhan ditelusuri hingga evaluasi dan pengukuran hasil.
+1. Salin template yang diperlukan ke repo proyek. Pada repo aktif, gabungkan `README.md`, `CONTRIBUTING.md`, dan `SECURITY.md` dengan dokumen yang sudah dipakai tim.
+2. Isi konteks proyek dengan masalah, pengguna, owner, baseline, batas akses dan lingkungan uji. Pilih tier risiko dan semua profil yang dipicu oleh data, kemampuan sistem, atau dampaknya. [Project Context](docs/governance/PROJECT_CONTEXT.md) · [Kontrol minimum dan profil](docs/governance/CONTROL_PROFILES.md)
+3. Minta agent membaca instruksi adaptasi dan repo dalam mode `REVIEW`. Hasilnya satu usulan PR dengan gap, scope, acceptance criteria dan bukti yang harus dikumpulkan. [Adaptasi proyek dan contoh chatbot](PROJECT_ADAPTATION.md)
+4. Untuk mengisi dokumen, pilih **satu prompt untuk satu Markdown yang sudah ada**. Berikan konteks proyek pada prompt yang menargetkan file tersebut. `REVIEW` menghasilkan usulan. `EDIT` menerapkan perubahan pada file target yang ditentukan. [Katalog prompt](docs/prompts/INDEX.md)
+5. Pakai checklist adopsi untuk membawa kandidat dari PRD ke review rilis. Rekam alasan keputusan di Decision Log dan persetujuan eksplisit dari pemilik keputusan di Approval Log. [Checklist adopsi](docs/governance/PROJECT_ADOPTION_CHECKLIST.md) · [Decision Log](docs/build/DECISION.md) · [Approval Log](docs/governance/APPROVALS.md)
 
-Gunakan [cara membahas keputusan](docs/governance/DECISION_PRACTICE.md) untuk Q&A dan rekomendasi agent, [kontrol minimum dan profil](docs/governance/CONTROL_PROFILES.md) untuk memilih pemeriksaan, dan [Go/No-Go](docs/deploy/GO_NO_GO.md) untuk menilai kandidat serta scope dari bukti dan nilai bisnis.
+## Alur proyek dan bukti tiap gate
 
-[Standar engineering dari PR sampai rilis](docs/governance/ENGINEERING_STANDARD.md) memetakan security-focused engineering, TDD, audit defensif, CI/CD, check wajib dan bukti tiap gate. [Contoh PR sampai canary](docs/examples/PR_TO_DEPLOY.md) menunjukkan penerapannya pada fitur agent yang menyimpan draf internal.
-
-Gunakan [format dan validator bukti gate](docs/governance/GATE_EVIDENCE.md) sebelum transisi, serta [referensi GitLab CI/CD dan rollback](docs/examples/ci/CI_CD.md) saat menyiapkan jalur rilis proyek.
-
-Untuk latihan dan regresi, gunakan [dry run offline satu perintah](docs/examples/DRY_RUN_OFFLINE.md). Contoh itu mencakup evaluasi per profil, baseline, ROI dan A → B → A.
-
-Untuk proyek dengan `PROF-RAG`, coba [suite evaluasi RAG offline](docs/examples/RAG_EVAL_OFFLINE.md). Setelah demo, siapkan kasus dan adapter milik proyek dengan [prompt Evaluation Design](docs/prompts/design/EVALUATION.md).
-
-Untuk kontrak serving, coba [suite inference offline](docs/examples/INFERENCE_EVAL_OFFLINE.md) pada fixture onboarding. Runner memeriksa versi model efektif, schema request/response, dan toleransi output.
-
-Untuk fitur dengan `PROF-ACTION`, coba [suite agentic offline](docs/examples/AGENTIC_EVAL_OFFLINE.md) pada fixture checklist onboarding. Runner memeriksa izin tool, approval, perubahan state, dan idempotensi retry.
-
-Untuk proyek harness, coba [suite harness offline](docs/examples/HARNESS_EVAL_OFFLINE.md) pada fixture onboarding. Runner memeriksa isolasi state, urutan replay, dan perilaku saat grader gagal.
-
-Untuk proyek klasifikasi ML/DL, coba [suite ML/DL offline](docs/examples/ML_DL_EVAL_OFFLINE.md) pada fixture onboarding. Runner memeriksa lineage, split anti-leakage, dan metrik tiap kelas.
-
-Jalankan [dry run suite proyek](docs/examples/PROJECT_EVAL_OFFLINE.md) untuk menggabungkan suite yang dipilih, bukti G4, dan rekomendasi lokal dengan satu perintah.
-
-[Job evaluasi profil GitLab](docs/examples/ci/CI_CD.md) menjalankan manifest yang sama pada stage test dan menyimpan bukti G4 serta rekomendasi Go/No-Go.
-
-## Saat ada konteks proyek
-
-Saat intake, perubahan scope, atau menentukan pekerjaan berikutnya, minta agent membaca [PROJECT_ADAPTATION.md](PROJECT_ADAPTATION.md) dan konteks proyek. Mode REVIEW menghasilkan satu usulan PR dengan gap, scope, kriteria selesai, dan bukti yang diperlukan.
-
-1. Siapkan salinan scaffold di repo proyek saat adopsi dimulai. Untuk repo aktif, gabungkan `README.md`, `CONTRIBUTING.md`, dan `SECURITY.md` dengan dokumen yang sudah berlaku.
-2. Pilih satu file yang sudah ada di katalog, lalu salin blok dari prompt pasangannya. Isi konteks atau rujukan bukti yang diizinkan. Jika agent tidak memiliki akses repo, sertakan isi file yang ingin disesuaikan.
-3. Pilih `REVIEW` untuk usulan. Pilih `EDIT` bila agent boleh mengubah file target itu. Pindah ke dokumen berikutnya setelah sumber yang diperlukan tersedia. Rekam keputusan manusia di [Approval Log](docs/governance/APPROVALS.md) dan alasannya di [Decision Log](docs/build/DECISION.md).
-
-## Workflow
-
-| Fase | Artefak utama | Hasil review manusia |
+| Gate | Kerja dan bukti utama | Pemilik review atau keputusan |
 | --- | --- | --- |
-| Discovery | [Problem Statement](docs/discovery/PROBLEM_STATEMENT.md), [BRD](docs/BRD.md), [PRD](docs/PRD.md), [bukti dan Q&A](docs/discovery/EVIDENCE.md) | Sepakat atas masalah, baseline, target, dan batas rilis |
-| Design | [Architecture](docs/ARCHITECTURE.md), [ERD](docs/ERD.md), [Project Setup](docs/design/PROJECT_SETUP.md), [Skills](docs/design/SKILLS.md), [Evaluation](docs/design/EVALUATION.md), [Implementation Plan](docs/design/IMPLEMENTATION_PLAN.md), [UI/UX](docs/design/UI_UX_PLAN.md) jika relevan | Desain, kontrol, ambang evaluasi, dan sprint siap |
-| Build | [CONTRIBUTING](CONTRIBUTING.md), [Tasklist](docs/build/TASKLIST.md), [Backlog](docs/build/BACKLOG.md), [Changelog](docs/build/CHANGELOG.md), [Decision](docs/build/DECISION.md), [SECURITY](SECURITY.md) | Perubahan lolos review dan kandidat rilis bisa diuji |
-| Evaluation | [Test Plan](docs/evaluation/TEST_PLAN.md), [Capacity Plan](docs/evaluation/CAPACITY_PLAN.md), [Security Assessment](docs/evaluation/SECURITY_ASSESSMENT.md), [Audit](docs/evaluation/AUDIT.md), [Results](docs/evaluation/RESULTS.md) | Hasil uji dan temuan ditinjau untuk kandidat yang sama |
-| Deploy & Operate | [Release Plan](docs/deploy/RELEASE_PLAN.md), [Go/No-Go](docs/deploy/GO_NO_GO.md), [Runbook](docs/deploy/RUNBOOK.md), [Outcome Review](docs/deploy/OUTCOME_REVIEW.md) | Keputusan produksi, handover on-call, dan jadwal pengukuran outcome |
+| **G1 · Discovery** | Sepakati masalah, baseline, target dan scope. Tautkan sumber dan Q&A ke BRD serta PRD resmi. [Problem Statement](docs/discovery/PROBLEM_STATEMENT.md) · [BRD](docs/BRD.md) · [PRD](docs/PRD.md) · [Bukti Discovery](docs/discovery/EVIDENCE.md) | PM menyiapkan PRD. Business Owner atau User Requester dan approver IT memberi sign-off sesuai SOP. |
+| **G2 · Design** | Tautkan PRD@versi ke Intent dan Plan. Bekukan desain, pemicu kontrol, skenario, ambang uji dan pembagian kerja. [Architecture](docs/ARCHITECTURE.md) · [ERD](docs/ERD.md) · [Project Setup](docs/design/PROJECT_SETUP.md) · [Skills](docs/design/SKILLS.md) · [Evaluation](docs/design/EVALUATION.md) · [Implementation Plan](docs/design/IMPLEMENTATION_PLAN.md) · [UI/UX](docs/design/UI_UX_PLAN.md) | Pemilik outcome menyetujui Intent sesuai mandat. Lead mereview desain dan Plan. Pemegang mandat memberi permintaan planning serta execute. |
+| **G3 · Build** | Implementasikan PR, lakukan review rekan, jalankan CI dan rekam commit serta artefak kandidat. [CONTRIBUTING](CONTRIBUTING.md) · [Tasklist](docs/build/TASKLIST.md) · [Backlog](docs/build/BACKLOG.md) · [Changelog](docs/build/CHANGELOG.md) · [Decision](docs/build/DECISION.md) · [SECURITY](SECURITY.md) | Engineer lain mereview perubahan. Lead mengesahkan kandidat. Release owner mengotorisasi operasi di staging. |
+| **G4 · Evaluation** | Cocokkan fingerprint workload dan scope dengan kandidat. Tinjau readiness, smoke, suite yang berlaku, audit, UAT sesuai scope dan rehearsal rollback. [Test Plan](docs/evaluation/TEST_PLAN.md) · [Capacity Plan](docs/evaluation/CAPACITY_PLAN.md) · [Security Assessment](docs/evaluation/SECURITY_ASSESSMENT.md) · [Audit](docs/evaluation/AUDIT.md) · [Results](docs/evaluation/RESULTS.md) | QA mereview bukti, Lead menilai kualitas teknis, dan Business Owner menerima UAT sesuai scope. Reviewer domain ikut sesuai risiko. |
+| **G5 · Release dan Operate** | Gunakan keputusan G4 yang masih berlaku, kesiapan operasi, baseline manfaat dan biaya untuk memilih pilot atau rollout. Tetapkan window, stop rule, operator, dan jadwal pengukuran outcome. [Release Plan](docs/deploy/RELEASE_PLAN.md) · [Go/No-Go](docs/deploy/GO_NO_GO.md) · [Runbook](docs/deploy/RUNBOOK.md) · [Outcome Review](docs/deploy/OUTCOME_REVIEW.md) | Business Owner menyetujui sisi bisnis, Lead menyetujui sisi teknis, dan release owner mengotorisasi operasi. |
 
-[Aturan workflow](docs/governance/WORKFLOW.md) menjelaskan tier risiko, persetujuan dan alur perubahan. Gunakan [AI Inventory](docs/governance/AI_INVENTORY.md), [Risk Register](docs/governance/RISK_REGISTER.md), dan [Traceability Matrix](docs/governance/TRACEABILITY.md) lintas fase. BRD, PRD, ERD, dan Architecture berada langsung di `docs/`. Dokumen lain mengikuti folder fase atau folder lintas fase. `README.md`, `CONTRIBUTING.md`, dan `SECURITY.md` berada di root repo.
+Agent mengusulkan keputusan dan menguji asumsi yang bisa mengubah rekomendasi. Pemilik keputusan kemudian mencatat persetujuan sesuai mandat. Gunakan AI Inventory, Risk Register dan Traceability Matrix untuk menjaga hubungan requirement, tes, risiko, kandidat dan approval. [Workflow dan peran](docs/governance/WORKFLOW.md) · [Praktik keputusan](docs/governance/DECISION_PRACTICE.md) · [AI Inventory](docs/governance/AI_INVENTORY.md) · [Risk Register](docs/governance/RISK_REGISTER.md) · [Traceability Matrix](docs/governance/TRACEABILITY.md)
+
+## Evaluasi dan bukti kandidat
+
+Pilih suite berdasarkan perilaku produk yang masuk scope. Gunakan kasus berlabel, ambang yang disepakati, dan data uji yang diizinkan. Sesuaikan adapter capture dengan proyek, lalu jalankan evaluasi terhadap hasil yang direkam. [Prompt Evaluation Design](docs/prompts/design/EVALUATION.md) · [Dry run suite proyek](docs/examples/PROJECT_EVAL_OFFLINE.md)
+
+| Suite | Contoh yang diperiksa |
+| --- | --- |
+| [RAG](docs/examples/RAG_EVAL_OFFLINE.md) | Holdout, akses dokumen, cache, sitasi, dan fallback |
+| [Inference](docs/examples/INFERENCE_EVAL_OFFLINE.md) | Versi model efektif, schema request/response, dan toleransi output |
+| [Agentic](docs/examples/AGENTIC_EVAL_OFFLINE.md) | Izin tool, approval, efek samping, dan idempotensi retry |
+| [Harness](docs/examples/HARNESS_EVAL_OFFLINE.md) | Isolasi state, urutan replay, dan penanganan kegagalan grader |
+| [ML/DL](docs/examples/ML_DL_EVAL_OFFLINE.md) | Lineage, split anti-leakage, dan metrik per kelas |
+
+Simpan hasil dengan TEST-ID, expected/observed, sumber, scope, dan fingerprint kandidat. Fingerprint mengikat materi yang relevan seperti commit, digest image, konfigurasi, model, prompt, corpus, index dan kebijakan akses. Pipeline GitLab dapat mengarsipkan laporan suite dan rekomendasi gate. [Kontrak dan validator bukti](docs/governance/GATE_EVIDENCE.md) · [GitLab CI/CD dan rollback](docs/examples/ci/CI_CD.md) · [Standar engineering](docs/governance/ENGINEERING_STANDARD.md)
+
+Bukti wajib yang kurang, kedaluwarsa, atau mengarah ke fingerprint lain menghasilkan **Hold**. Kegagalan kontrol wajib yang terverifikasi menghasilkan **No-Go**. Pemilik gate menyetujui ruang lingkup pilot atau rollout berdasarkan paket bukti yang berlaku, termasuk kesiapan pemulihan dan nilai bisnis. [Go/No-Go](docs/deploy/GO_NO_GO.md)
+
+## Referensi dan contoh lengkap
+
+| Bagian | Fungsi |
+| --- | --- |
+| Scaffold ini | Template, prompt, kontrol per profil, kontrak bukti dan runner replay. Project owner menetapkan target dan mengisi bukti sesuai konteks proyek. |
+| Context Circuit | CLI, workspace dan record Intent–Plan native. Scaffold menautkan revisi serta keputusan yang berlaku. [Integrasi SOP dan Context Circuit](docs/governance/INTEGRATION.md) |
+| Skill `sicepat-testing` | Workflow testing dikelola di lane testing. Tautkan hasil tes sebagai bukti dengan versi, scope dan kandidat yang diperiksa. |
+
+BRD, PRD, ERD dan Architecture berada di root `docs/`. Folder fase memuat dokumen teknis lainnya. `docs/governance/` berisi kontrol lintas fase, `docs/prompts/` berisi prompt per target, `docs/examples/` berisi contoh, dan `tools/` berisi runner serta validator.
+
+Latihan onboarding sintetis memperlihatkan alur G1–G5 dan rollback A → B → A. Latihan lengkap memakai fixture Context Circuit yang dipin sebagai input eksternal. Demo suite profil memakai capture lokal. [Walkthrough onboarding](docs/examples/SYNTHETIC_WALKTHROUGH.md) · [Dry run G1–G5](docs/examples/DRY_RUN_OFFLINE.md) · [Contoh PR sampai canary](docs/examples/PR_TO_DEPLOY.md) · [Bukti runner GitLab](docs/examples/ci/official-runner/Hasil-Uji-Runner-GitLab-Resmi-Profile-Eval-301867.md)
 
 ## Template profil proyek
 
