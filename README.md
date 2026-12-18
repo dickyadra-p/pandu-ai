@@ -1,4 +1,4 @@
-# Pandu AI
+# SiPandu
 
 **Panduan Proyek AI SiCepat · Versi 0.6.0 P1**
 
