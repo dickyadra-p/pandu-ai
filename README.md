@@ -21,6 +21,14 @@ Untuk memakai scaffold pada proyek sendiri, ikuti urutan ini.
 4. Untuk mengisi dokumen, pilih **satu prompt untuk satu Markdown yang sudah ada**. Berikan konteks proyek pada prompt yang menargetkan file tersebut. `REVIEW` menghasilkan usulan. `EDIT` menerapkan perubahan pada file target yang ditentukan. [Katalog prompt](docs/prompts/INDEX.md)
 5. Pakai checklist adopsi untuk membawa kandidat dari PRD ke review rilis. Rekam alasan keputusan di Decision Log dan persetujuan eksplisit dari pemilik keputusan di Approval Log. [Checklist adopsi](docs/governance/PROJECT_ADOPTION_CHECKLIST.md) · [Decision Log](docs/build/DECISION.md) · [Approval Log](docs/governance/APPROVALS.md)
 
+Adopsi disesuaikan dengan profil: agent dapat merekomendasikan N/A untuk check kondisional, disertai bukti dan batas scope; pemilik domain yang berwenang harus mengonfirmasi. [Aturan dan contoh](docs/examples/APPLICABILITY_OFFLINE.md).
+
+## Workflow agent dan skill portabel
+
+Mulai, resume, dan koordinasi proyek dengan [workflow agent](docs/governance/AGENT_WORKFLOW.md). Skill repo di `skills/` menyediakan entrypoint untuk [workflow](skills/sipandu-workflow/SKILL.md), [adaptasi dokumen](skills/sipandu-docs/SKILL.md), dan [konsistensi](skills/sipandu-consistency/SKILL.md); ikuti mekanisme discovery atau instalasi host yang dipakai tim. Skill ini melengkapi Context Circuit dan `sicepat-testing`, yang tetap dikelola terpisah.
+
+Lihat [contoh workflow dan validasi offline](docs/examples/AGENT_WORKFLOW_OFFLINE.md) untuk intake proyek existing, resume, bukti kandidat dan checkpoint sandbox. Rekomendasi agent bukan approval manusia.
+
 ## Alur proyek dan bukti tiap gate
 
 | Gate | Kerja dan bukti utama | Pemilik review atau keputusan |

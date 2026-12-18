@@ -25,4 +25,5 @@ BATAS DAN HASIL
 
 FOKUS DOKUMEN
 Isi skenario dengan RISK-ID, penilaian awal/residual, mitigasi, owner dan bukti. Indikasikan keputusan manusia dan gate terkait. Isi pengecualian hanya sesuai kebijakan dan persetujuan yang tersedia, dengan expiry dan tindak lanjut. Isi CTRL-01 sampai CTRL-06 dan gabungkan semua PROF-ID yang dipicu. Pada setiap baris simpan kontrol, status applicability, kriteria yang wajib untuk scope, owner/reviewer/gate, dan bukti pada fingerprint yang sama. Untuk pemeriksaan profil yang tidak berlaku, catat alasan dan review. Hubungkan baseline dan profil ke check wajib di MR atau sebelum G4. Simpan kontrol akses/aksi dan mitigasi, hasil audit dan status retest, serta gap applicability yang belum disetujui.
+Untuk N/A pada check kondisional, ajukan rekomendasi dengan evidence, scope, keterbatasan dan pemicu review ulang. Catat konfirmasi manusia berwenang hanya jika ada rujukan resmi, mode, target, waktu dan state; jika tidak, tetap Pending/TBD. Jangan mengusulkan N/A untuk kontrol minimum atau menyamakan N/A dengan pengecualian.
 ```

@@ -6,6 +6,7 @@ Gunakan checklist ini untuk satu kandidat dan satu scope rilis. Lead dan Busines
 
 - [ ] Baca [instruksi adaptasi proyek](../../PROJECT_ADAPTATION.md) dalam mode REVIEW. Catat use case, outcome, pengguna, data, aksi yang mungkin dilakukan, scope rilis, tier risiko, serta pemilik keputusan di [Project Context](PROJECT_CONTEXT.md). Untuk repo aktif, review penggabungan root README, CONTRIBUTING, dan SECURITY.
 - [ ] Pilih semua profil yang terpicu dan terapkan kontrol minimum. Catat alasan, reviewer dan bukti applicability di [Risk Register](RISK_REGISTER.md). Petakan setiap kontrol ke REQ/AC, TEST-ID, tahap dan bukti. Gunakan [kontrol minimum dan profil](CONTROL_PROFILES.md).
+- [ ] Agent mengusulkan applicability tiap check kondisional beserta sumber@revisi, scope, keterbatasan dan pemicu peninjauan ulang. Pemilik domain berwenang mengonfirmasi keputusan N/A melalui record manusia yang dapat diverifikasi. N/A tanpa konfirmasi atau bukti memadai tetap TBD/Hold pada gate terkait; kontrol minimum tetap berlaku. [Aturan HITL](CONTROL_PROFILES.md#adopsi-sesuai-profil-dan-konfirmasi-applicability)
 - [ ] Pakai [katalog prompt](../prompts/INDEX.md) untuk menyesuaikan satu Markdown existing per langkah. Bekukan desain evaluasi sebelum hasil kandidat dipakai untuk mengambil keputusan.
 
 | Perilaku dalam scope | Suite awal | Pemeriksaan proyek yang perlu dipastikan |

@@ -6,6 +6,8 @@ Baca file ini saat proyek mulai memakai scaffold, saat scope berubah, atau sebel
 
 Instruksi awal untuk sesi proyek. **Baca PROJECT_ADAPTATION.md dan konteks repo ini. Dalam mode REVIEW, usulkan satu PR berikutnya yang menutup gap paling penting.**
 
+Gunakan [workflow agent](docs/governance/AGENT_WORKFLOW.md) untuk intake existing project, resume, next action dan koordinasi. [Intake Review](docs/governance/INTAKE_REVIEW.md) serta [Session Handoff](docs/governance/SESSION_HANDOFF.md) adalah template indeks; pakai prompt pasangannya untuk EDIT.
+
 ## 1. Baca sumber proyek
 
 1. Mulai dari `docs/governance/PROJECT_CONTEXT.md`, `docs/PRD.md` atau PRD@revisi yang dirujuk, serta Intent–Plan native yang berlaku. Ambil outcome, pengguna, batas akses, scope repo, tahap aktif, dan pemilik keputusan.

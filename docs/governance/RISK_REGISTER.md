@@ -16,6 +16,14 @@ Periksa relevansi privasi dan transfer data, hak akses, prompt injection pada ko
 
 Gunakan [kontrol minimum dan profil](CONTROL_PROFILES.md). Isi seluruh baseline, gabungkan profil yang dipicu, dan catat alasan untuk pemeriksaan khusus yang tidak berlaku. Tautkan G2 ke penilaian applicability. Tautkan G4 ke hasil kandidat yang sama. Kontrol wajib yang gagal atau belum terbukti menahan rilis melalui [Go/No-Go](../deploy/GO_NO_GO.md).
 
+## Usulan check kondisional tidak berlaku
+
+| Check / PROF dan scope | Alasan dan sumber@revisi | Rekomendasi agent dan batas observasi | Konfirmasi manusia: APP, peran, waktu/state | Mode, target/fingerprint, berlaku sampai dan pemicu review ulang |
+| --- | --- | --- | --- | --- |
+| {{check kondisional}} | {{referensi desain/config/code dan alasan}} | {{N/A diusulkan / TBD, risiko dan bukti yang bisa mengubahnya}} | {{Pending atau Approved dengan rujukan}} | {{synthetic/live dan scope}} |
+
+Usulan agent tetap `Pending` sampai pemilik domain yang berwenang mengonfirmasi. Bukti yang tidak ada atau belum diverifikasi adalah TBD, bukan N/A. Kontrol minimum tidak dapat dijadikan N/A. [Aturan dan contoh](CONTROL_PROFILES.md#adopsi-sesuai-profil-dan-konfirmasi-applicability).
+
 ## Pengecualian
 
 | Exception ID | RISK/Control ID | Dasar kebijakan dan alasan | Mitigasi, risiko residual | Owner, expiry, rencana penutupan | Persetujuan |

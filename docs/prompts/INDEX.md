@@ -71,6 +71,8 @@ Gunakan [praktik diskusi keputusan](../governance/DECISION_PRACTICE.md) dan [kon
 
 | Template existing | Prompt untuk menyesuaikan |
 | --- | --- |
+| [docs/governance/INTAKE_REVIEW.md](../governance/INTAKE_REVIEW.md) | [Prompt Intake Review](governance/INTAKE_REVIEW.md) |
+| [docs/governance/SESSION_HANDOFF.md](../governance/SESSION_HANDOFF.md) | [Prompt Session Handoff](governance/SESSION_HANDOFF.md) |
 | [docs/governance/PROJECT_CONTEXT.md](../governance/PROJECT_CONTEXT.md) | [Prompt Project Context](governance/PROJECT_CONTEXT.md) |
 | [docs/governance/APPROVALS.md](../governance/APPROVALS.md) | [Prompt Approval Log](governance/APPROVALS.md) |
 | [docs/governance/RISK_REGISTER.md](../governance/RISK_REGISTER.md) | [Prompt Risk Register](governance/RISK_REGISTER.md) |

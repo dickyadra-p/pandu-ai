@@ -1,0 +1,7 @@
+{
+  "tasks": [
+    {"id": "T-01", "paths": ["docs/design/EVALUATION.md"], "worktree": "design", "depends_on": []},
+    {"id": "T-02", "paths": ["tools/evaluation/rag"], "worktree": "tests", "depends_on": []},
+    {"id": "T-03", "paths": ["tools/evaluation/rag/run.py"], "worktree": "review", "depends_on": ["T-02"]}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "source": "docs/examples/ONBOARDING_PRD.md",
+      "tests": [
+        {
+          "id": "TEST-001",
+          "source": "docs/examples/SYNTHETIC_WALKTHROUGH.md"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "path": "docs/examples/ci/consistency-report.synthetic.json",
+      "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "mode": "synthetic"
+    }
+  ],
+  "applicability": [
+    {
+      "id": "RAG-CACHE",
+      "kind": "conditional",
+      "status": "N/A",
+      "rationale": "Cache disabled in synthetic fixture only",
+      "limitations": "No real deployment inspected",
+      "reassess_on": "cache or configuration changes",
+      "evidence_refs": [
+        "fixture://design-and-effective-config@v1"
+      ],
+      "decision": {
+        "actor_type": "human",
+        "actor": "fixture-domain-owner",
+        "role": "domain-owner",
+        "status": "Approved",
+        "state": "current",
+        "source_ref": "fixture://approval-na-01",
+        "mode": "synthetic",
+        "target": {
+          "project": "guide-fixture",
+          "environment": "local-dry-run",
+          "scope": "pilot-fixture-1",
+          "revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "observed_at": "2026-12-10T08:45:00Z",
+        "expires_at": "2026-12-10T10:00:00Z"
+      }
+    }
+  ]
+}
