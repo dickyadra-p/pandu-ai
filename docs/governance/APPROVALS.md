@@ -27,3 +27,5 @@ Di G5, catat hasil keputusan manusia, scope pilot atau rollout, window, fingerpr
 Pada G3 tautkan reviewer dan CI/build dari commit final. Pada G4 simpan RUN, audit/retest, dan UAT untuk fingerprint yang sama. Pada G5 catat scope, fingerprint dan otorisasi operator, serta tautkan bukti pelaksanaan ketika tersedia. [Standar Engineering](ENGINEERING_STANDARD.md).
 
 Kelola persetujuan khusus operasi seperti validasi beban produksi di [Release Plan](../deploy/RELEASE_PLAN.md) dan [Capacity Plan](../evaluation/CAPACITY_PLAN.md), dengan referensi persetujuan dan batas yang sama. Aturan per gate ada di [Workflow](WORKFLOW.md).
+
+Gunakan [kontrak verifikasi approval](APPROVAL_VERIFICATION.md) untuk memeriksa sumber, wewenang, target, masa berlaku dan status terkini. Agent mengusulkan; pemegang mandat memutuskan.

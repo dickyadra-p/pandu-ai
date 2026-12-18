@@ -47,3 +47,5 @@ Mulai dari seluruh CTRL-01–CTRL-06 dan pilih semua PROF-ID yang benar-benar di
 Contoh: proyek pencarian memakai corpus dan ACL, tetapi konfigurasi kandidat yang diverifikasi tidak memiliki cache. Agent dapat mengusulkan N/A **hanya untuk check cache**, dengan bukti desain dan konfigurasi efektif serta batas scope. Lead atau pemilik domain yang ditunjuk meninjau dan mengonfirmasi. Check akses corpus, sitasi dan fallback tetap berlaku jika terpicu. Saat cache diaktifkan, penilaian cache harus diulang.
 
 Validator konsistensi dapat memeriksa **struktur** rekaman applicability yang secara eksplisit disuplai; ia tidak dapat memastikan daftar check lengkap, kebenaran bukti, otoritas manusia, atau status terbaru sumber. Gate reviewer memverifikasi semua itu pada sistem berwenang. [Contoh lokal](../examples/APPLICABILITY_OFFLINE.md).
+
+[Usulan check berdasarkan profil](../examples/PROFILE_MAPPING_OFFLINE.md) menyediakan bantuan offline yang bersifat proposal; pemicu, kelengkapan dan keputusan tetap direview manusia.

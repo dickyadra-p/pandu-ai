@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "PROF-DATA": {
+      "state": "not_triggered",
+      "reason": "Synthetic onboarding scope only",
+      "source_refs": [
+        "fixture://onboarding/scope"
+      ]
+    },
+    "PROF-GEN": {
+      "state": "not_triggered",
+      "reason": "Synthetic onboarding scope only",
+      "source_refs": [
+        "fixture://onboarding/scope"
+      ]
+    },
+    "PROF-RAG": {
+      "state": "triggered",
+      "reason": "Synthetic onboarding scope only",
+      "source_refs": [
+        "fixture://onboarding/scope"
+      ]
+    },
+    "PROF-ACTION": {
+      "state": "not_triggered",
+      "reason": "Synthetic onboarding scope only",
+      "source_refs": [
+        "fixture://onboarding/scope"
+      ]
+    },
+    "PROF-SENSITIVE": {
+      "state": "not_triggered",
+      "reason": "Synthetic onboarding scope only",
+      "source_refs": [
+        "fixture://onboarding/scope"
+      ]
+    },
+    "PROF-EXPOSURE": {
+      "state": "not_triggered",
+      "reason": "Synthetic onboarding scope only",
+      "source_refs": [
+        "fixture://onboarding/scope"
+      ]
+    }
+  }
+}

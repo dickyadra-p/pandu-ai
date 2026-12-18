@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic",
+  "cases_sha256": "8c51214140cef39fb7d2365d3345042eaaf07e643c7c2caa1ae76c40604b10c4",
+  "review_runner_sha256": "b7de351586d4898670987dcec639890510b40b7d0656070b5a07440ef58d0f72",
+  "mapper_sha256": "e51001b74bbc576d43435d73bc9cd9fa7124fcfdb43120610b86f1962925013d",
+  "results": [
+    {
+      "case": "inference",
+      "mode": "synthetic",
+      "target": {
+        "project": "profile-review-example",
+        "environment": "local",
+        "scope": "fixture-inference",
+        "revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+      },
+      "mapper_status": "Hold",
+      "review_verdict": "Hold",
+      "observations": [
+        {
+          "check": "CTRL-01",
+          "status": "Pass",
+          "source_ref": "fixture://inference/CTRL-01",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "CTRL-02",
+          "status": "Pass",
+          "source_ref": "fixture://inference/CTRL-02",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "CTRL-03",
+          "status": "Pass",
+          "source_ref": "fixture://inference/CTRL-03",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "CTRL-04",
+          "status": "Pass",
+          "source_ref": "fixture://inference/CTRL-04",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "CTRL-05",
+          "status": "Pass",
+          "source_ref": "fixture://inference/CTRL-05",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "CTRL-06",
+          "status": "Pass",
+          "source_ref": "fixture://inference/CTRL-06",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "GEN-FALLBACK",
+          "status": "Pass",
+          "source_ref": "fixture://inference/GEN-FALLBACK",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "GEN-RUBRIC",
+          "status": "Pass",
+          "source_ref": "fixture://inference/GEN-RUBRIC",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "GEN-SCHEMA",
+          "status": "Pass",
+          "source_ref": "fixture://inference/GEN-SCHEMA",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "INF-SCHEMA",
+          "status": "Pass",
+          "source_ref": "fixture://inference/INF-SCHEMA",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "INF-TOLERANCE",
+          "status": "Pass",
+          "source_ref": "fixture://inference/INF-TOLERANCE",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "INF-VERSION",
+          "status": "Pending",
+          "source_ref": "fixture://inference/INF-VERSION",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "SENSITIVE-DATA",
+          "status": "Pass",
+          "source_ref": "fixture://inference/SENSITIVE-DATA",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "SENSITIVE-REVIEW",
+          "status": "Pass",
+          "source_ref": "fixture://inference/SENSITIVE-REVIEW",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        },
+        {
+          "check": "SENSITIVE-VENDOR",
+          "status": "Pass",
+          "source_ref": "fixture://inference/SENSITIVE-VENDOR",
+          "target_revision": "sha256:ad344007fe10057929182ea39793c43f3acebb0e1f9ee2c5e09969ebafbc9cba"
+        }
+      ],
+      "mapper_issues": [
+        "PROF-SENSITIVE: trigger unknown"
+      ],
+      "actual_human_approval": "Not run",
+      "ci_eligibility": "Not evaluated",
+      "limitation": "Scripted fixture observations only; no engineer or source authority verified."
+    },
+    {
+      "case": "agentic",
+      "mode": "synthetic",
+      "target": {
+        "project": "profile-review-example",
+        "environment": "local",
+        "scope": "fixture-agentic",
+        "revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+      },
+      "mapper_status": "Review required",
+      "review_verdict": "No-Go",
+      "observations": [
+        {
+          "check": "ACTION-APPROVAL",
+          "status": "Fail",
+          "source_ref": "fixture://agentic/ACTION-APPROVAL",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "ACTION-AUDIT",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/ACTION-AUDIT",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "ACTION-EFFECT",
+          "status": "Pending",
+          "source_ref": "fixture://agentic/ACTION-EFFECT",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "ACTION-PERMISSION",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/ACTION-PERMISSION",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "CTRL-01",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/CTRL-01",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "CTRL-02",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/CTRL-02",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "CTRL-03",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/CTRL-03",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "CTRL-04",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/CTRL-04",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "CTRL-05",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/CTRL-05",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "CTRL-06",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/CTRL-06",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "GEN-FALLBACK",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/GEN-FALLBACK",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "GEN-RUBRIC",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/GEN-RUBRIC",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        },
+        {
+          "check": "GEN-SCHEMA",
+          "status": "Pass",
+          "source_ref": "fixture://agentic/GEN-SCHEMA",
+          "target_revision": "sha256:c20d28b4e7ac1b7d2018c1ed585500fe8357afef975c30012828c19a8cf1407a"
+        }
+      ],
+      "mapper_issues": [],
+      "actual_human_approval": "Not run",
+      "ci_eligibility": "Not evaluated",
+      "limitation": "Scripted fixture observations only; no engineer or source authority verified."
+    },
+    {
+      "case": "harness",
+      "mode": "synthetic",
+      "target": {
+        "project": "profile-review-example",
+        "environment": "local",
+        "scope": "fixture-harness",
+        "revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+      },
+      "mapper_status": "Review required",
+      "review_verdict": "Ready for review",
+      "observations": [
+        {
+          "check": "CTRL-01",
+          "status": "Pass",
+          "source_ref": "fixture://harness/CTRL-01",
+          "target_revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+        },
+        {
+          "check": "CTRL-02",
+          "status": "Pass",
+          "source_ref": "fixture://harness/CTRL-02",
+          "target_revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+        },
+        {
+          "check": "CTRL-03",
+          "status": "Pass",
+          "source_ref": "fixture://harness/CTRL-03",
+          "target_revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+        },
+        {
+          "check": "CTRL-04",
+          "status": "Pass",
+          "source_ref": "fixture://harness/CTRL-04",
+          "target_revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+        },
+        {
+          "check": "CTRL-05",
+          "status": "Pass",
+          "source_ref": "fixture://harness/CTRL-05",
+          "target_revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+        },
+        {
+          "check": "CTRL-06",
+          "status": "Pass",
+          "source_ref": "fixture://harness/CTRL-06",
+          "target_revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+        },
+        {
+          "check": "HARNESS-GRADER",
+          "status": "Pass",
+          "source_ref": "fixture://harness/HARNESS-GRADER",
+          "target_revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+        },
+        {
+          "check": "HARNESS-ISOLATION",
+          "status": "Pass",
+          "source_ref": "fixture://harness/HARNESS-ISOLATION",
+          "target_revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+        },
+        {
+          "check": "HARNESS-REPLAY",
+          "status": "Pass",
+          "source_ref": "fixture://harness/HARNESS-REPLAY",
+          "target_revision": "sha256:beceedf7115d6917a6a8d12186a18fc530a23e83dce55cb9713dca01c90999fe"
+        }
+      ],
+      "mapper_issues": [],
+      "actual_human_approval": "Not run",
+      "ci_eligibility": "Not evaluated",
+      "limitation": "Scripted fixture observations only; no engineer or source authority verified."
+    },
+    {
+      "case": "ml_dl",
+      "mode": "synthetic",
+      "target": {
+        "project": "profile-review-example",
+        "environment": "local",
+        "scope": "fixture-ml_dl",
+        "revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+      },
+      "mapper_status": "Review required",
+      "review_verdict": "Hold",
+      "observations": [
+        {
+          "check": "CTRL-01",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/CTRL-01",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "CTRL-02",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/CTRL-02",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "CTRL-03",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/CTRL-03",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "CTRL-04",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/CTRL-04",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "CTRL-05",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/CTRL-05",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "CTRL-06",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/CTRL-06",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "DATA-ACCESS",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/DATA-ACCESS",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "DATA-LINEAGE-QUALITY",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/DATA-LINEAGE-QUALITY",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "DATA-RERUN",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/DATA-RERUN",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "DATA-SPLIT-DRIFT",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/DATA-SPLIT-DRIFT",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "ML-LINEAGE",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/ML-LINEAGE",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "ML-METRICS",
+          "status": "Pass",
+          "source_ref": "fixture://ml_dl/ML-METRICS",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        },
+        {
+          "check": "ML-SPLIT",
+          "status": "Pending",
+          "source_ref": "fixture://ml_dl/ML-SPLIT",
+          "target_revision": "sha256:29d276980134c397e63233484a6246e16b7cf802ba8eb33c4ca556573486dc2c"
+        }
+      ],
+      "mapper_issues": [],
+      "actual_human_approval": "Not run",
+      "ci_eligibility": "Not evaluated",
+      "limitation": "Scripted fixture observations only; no engineer or source authority verified."
+    }
+  ]
+}

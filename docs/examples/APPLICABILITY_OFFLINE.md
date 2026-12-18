@@ -14,6 +14,8 @@ python3 tools/consistency_check.py --root . \
 
 Hasil fixture adalah `Ready for review` untuk record yang disuplai, bukan keputusan Go. Jika approval N/A belum ada, bukan manusia, sudah dicabut/kedaluwarsa, mode atau target tidak cocok, evidence/alasan kosong, atau CTRL minimum ditandai N/A, pemeriksaan menahan rekomendasi sebagai `Hold`. Kegagalan wajib yang terverifikasi pada target tetap lebih dulu menjadi `No-Go`. Pindah dari synthetic ke live memerlukan bukti dan keputusan live yang sah.
 
-Input `applicability` bersifat opsional untuk kompatibilitas manifest lama; apabila disediakan, seluruh record di dalamnya diperiksa. Validator **tidak** menemukan otomatis seluruh check yang berlaku, mengonfirmasi isi atau kecukupan evidence, memverifikasi otoritas manusia, ataupun memeriksa status sumber resmi. Lead/pemilik gate harus memastikan kelengkapan applicability dan melakukan verifikasi tersebut sebelum keputusan gate. Ini berarti menjalankan validator saja belum menegakkan seluruh prosedur HITL.
+Input `applicability` bersifat opsional untuk CLI lama; job CI baru mengharuskan record tersebut dan inventory terpisah yang cocok dengan target, mode, profil dan ID check. Validator **tidak** menemukan otomatis seluruh check yang berlaku, mengonfirmasi isi atau kecukupan evidence, memverifikasi otoritas manusia, ataupun memeriksa status sumber resmi. Lead/pemilik gate harus memastikan kelengkapan applicability dan melakukan verifikasi tersebut sebelum keputusan gate. Menjalankan job tidak membuktikan kelengkapan inventory, provenance, atau otoritas manusia; verifikasi HITL resmi tetap diperlukan. [Kontrak job CI](ci/CI_CD.md#job-evaluasi-profil-offline).
 
 [Hasil review dan gap sebelum commit](HASIL_REVIEW_HITL.md)
+
+[Hasil uji CI lokal dan gap](ci/HASIL_APPLICABILITY_CI_LOKAL.md)

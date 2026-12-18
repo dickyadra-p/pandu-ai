@@ -91,6 +91,11 @@ class ConsistencyTest(unittest.TestCase):
         next(r for r in self.evidence['records'] if r['key'] == 'required-controls')['status'] = 'Fail'
         self.assertEqual(self.run_check()['verdict'], 'No-Go')
 
+    def test_required_applicability_absent_holds(self):
+        result = check.assess(self.root, self.manifest, 'promote', 'synthetic', self.target, self.evidence, self.now, True)
+        self.assertEqual(result['verdict'], 'Hold')
+        self.assertIn('applicability record missing', result['consistency_issues'])
+
     def test_source_outside_root_blocked(self):
         self.manifest['requirements'][0]['source'] = '../outside.md'
         self.assertEqual(self.run_check()['verdict'], 'Hold')

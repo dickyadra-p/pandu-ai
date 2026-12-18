@@ -85,7 +85,7 @@ def applicability_issues(items, mode, target, now):
     return problems
 
 
-def assess(root, manifest, action, mode, target, evidence, now):
+def assess(root, manifest, action, mode, target, evidence, now, require_applicability=False):
     root = root.resolve(strict=True)
     if not isinstance(manifest, dict) or type(manifest.get('schema_version')) is not int or manifest['schema_version'] != 1:
         raise ValueError('unsupported manifest schema')
@@ -131,6 +131,8 @@ def assess(root, manifest, action, mode, target, evidence, now):
             issues.append(f'report: {e}')
     if 'applicability' in manifest:
         issues.extend(applicability_issues(manifest['applicability'], mode, target, now))
+    elif require_applicability:
+        issues.append('applicability record missing')
     verdict = gate['verdict']
     if issues and verdict == 'Ready for review':
         verdict = 'Hold'
@@ -147,13 +149,14 @@ def main():
     parser.add_argument('--action', choices=gate_check.POLICIES, required=True)
     parser.add_argument('--mode', choices=('synthetic', 'live'), required=True)
     parser.add_argument('--at', help='fixed clock for synthetic runs only')
+    parser.add_argument('--require-applicability', action='store_true', help='hold when applicability is missing')
     args = parser.parse_args()
     try:
         if args.at and args.mode != 'synthetic':
             raise ValueError('fixed clock only allowed for synthetic')
         now = gate_check.instant(args.at) if args.at else datetime.now(timezone.utc)
         result = assess(args.root, gate_check.load(args.manifest), args.action, args.mode,
-                        gate_check.load(args.target), gate_check.load(args.evidence), now)
+                        gate_check.load(args.target), gate_check.load(args.evidence), now, args.require_applicability)
     except (OSError, UnicodeError, ValueError, TypeError) as exc:
         result = {'verdict': 'Hold', 'error': str(exc)}
     print(json.dumps(result, indent=2, ensure_ascii=False))

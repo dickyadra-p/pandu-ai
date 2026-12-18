@@ -11,18 +11,21 @@
   script:
     - |
       set -eu
-      : "${SCAFFOLD_EVAL_PROJECT:?Set SCAFFOLD_EVAL_PROJECT to the approved project manifest}"
       case "${CI_JOB_ID:-}" in
         ''|*[!0-9]*) echo "CI_JOB_ID must be numeric" >&2; exit 2 ;;
       esac
       mkdir -p out/profile-evaluation
-      python3 -B tools/evaluation/run_selected.py \
-        --project "$SCAFFOLD_EVAL_PROJECT" \
+      python3 -B tools/evaluation/ci_review.py \
+        --project "${SCAFFOLD_EVAL_PROJECT:-}" \
+        --manifest "${SCAFFOLD_CONSISTENCY_MANIFEST:-}" \
+        --inventory "${SCAFFOLD_APPLICABILITY_INVENTORY:-}" \
         --output "out/profile-evaluation/$CI_JOB_ID"
   artifacts:
     when: always
     expire_in: 14 days
     paths:
+      - out/profile-evaluation/$CI_JOB_ID/ci-review.json
+      - out/profile-evaluation/$CI_JOB_ID/applicability-review.json
       - out/profile-evaluation/$CI_JOB_ID/REVIEW.md
       - out/profile-evaluation/$CI_JOB_ID/review.json
       - out/profile-evaluation/$CI_JOB_ID/gate-target.json

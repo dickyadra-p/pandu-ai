@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic",
+  "cases": [
+    {
+      "id": "inference",
+      "release": {
+        "schema_version": 1,
+        "mode": "synthetic",
+        "project": "profile-review-example",
+        "environment": "local",
+        "scope": "fixture-inference",
+        "release_kind": "pilot",
+        "active_profiles": [
+          "PROF-GEN"
+        ],
+        "required_suites": {
+          "inference": {
+            "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+            "suite_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "reason": "synthetic profile mapping only"
+          }
+        }
+      },
+      "assessment": {
+        "schema_version": 1,
+        "profiles": {
+          "PROF-DATA": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://inference/scope"
+            ]
+          },
+          "PROF-GEN": {
+            "state": "triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://inference/scope"
+            ]
+          },
+          "PROF-RAG": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://inference/scope"
+            ]
+          },
+          "PROF-ACTION": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://inference/scope"
+            ]
+          },
+          "PROF-SENSITIVE": {
+            "state": "unknown",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://inference/scope"
+            ]
+          },
+          "PROF-EXPOSURE": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://inference/scope"
+            ]
+          }
+        }
+      },
+      "observation_overrides": {
+        "pending": [
+          "INF-VERSION"
+        ],
+        "fail": []
+      },
+      "expected_mapper": "Hold",
+      "expected_review": "Hold"
+    },
+    {
+      "id": "agentic",
+      "release": {
+        "schema_version": 1,
+        "mode": "synthetic",
+        "project": "profile-review-example",
+        "environment": "local",
+        "scope": "fixture-agentic",
+        "release_kind": "pilot",
+        "active_profiles": [
+          "PROF-GEN",
+          "PROF-ACTION"
+        ],
+        "required_suites": {
+          "agentic": {
+            "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+            "suite_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "reason": "synthetic profile mapping only"
+          }
+        }
+      },
+      "assessment": {
+        "schema_version": 1,
+        "profiles": {
+          "PROF-DATA": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://agentic/scope"
+            ]
+          },
+          "PROF-GEN": {
+            "state": "triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://agentic/scope"
+            ]
+          },
+          "PROF-RAG": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://agentic/scope"
+            ]
+          },
+          "PROF-ACTION": {
+            "state": "triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://agentic/scope"
+            ]
+          },
+          "PROF-SENSITIVE": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://agentic/scope"
+            ]
+          },
+          "PROF-EXPOSURE": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://agentic/scope"
+            ]
+          }
+        }
+      },
+      "observation_overrides": {
+        "pending": [
+          "ACTION-EFFECT"
+        ],
+        "fail": [
+          "ACTION-APPROVAL"
+        ]
+      },
+      "expected_mapper": "Review required",
+      "expected_review": "No-Go"
+    },
+    {
+      "id": "harness",
+      "release": {
+        "schema_version": 1,
+        "mode": "synthetic",
+        "project": "profile-review-example",
+        "environment": "local",
+        "scope": "fixture-harness",
+        "release_kind": "pilot",
+        "active_profiles": [],
+        "required_suites": {
+          "harness": {
+            "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+            "suite_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "reason": "synthetic profile mapping only"
+          }
+        }
+      },
+      "assessment": {
+        "schema_version": 1,
+        "profiles": {
+          "PROF-DATA": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://harness/scope"
+            ]
+          },
+          "PROF-GEN": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://harness/scope"
+            ]
+          },
+          "PROF-RAG": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://harness/scope"
+            ]
+          },
+          "PROF-ACTION": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://harness/scope"
+            ]
+          },
+          "PROF-SENSITIVE": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://harness/scope"
+            ]
+          },
+          "PROF-EXPOSURE": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://harness/scope"
+            ]
+          }
+        }
+      },
+      "observation_overrides": {
+        "pending": [],
+        "fail": []
+      },
+      "expected_mapper": "Review required",
+      "expected_review": "Ready for review"
+    },
+    {
+      "id": "ml_dl",
+      "release": {
+        "schema_version": 1,
+        "mode": "synthetic",
+        "project": "profile-review-example",
+        "environment": "local",
+        "scope": "fixture-ml_dl",
+        "release_kind": "pilot",
+        "active_profiles": [
+          "PROF-DATA"
+        ],
+        "required_suites": {
+          "ml_dl": {
+            "fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+            "suite_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+            "reason": "synthetic profile mapping only"
+          }
+        }
+      },
+      "assessment": {
+        "schema_version": 1,
+        "profiles": {
+          "PROF-DATA": {
+            "state": "triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://ml_dl/scope"
+            ]
+          },
+          "PROF-GEN": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://ml_dl/scope"
+            ]
+          },
+          "PROF-RAG": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://ml_dl/scope"
+            ]
+          },
+          "PROF-ACTION": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://ml_dl/scope"
+            ]
+          },
+          "PROF-SENSITIVE": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://ml_dl/scope"
+            ]
+          },
+          "PROF-EXPOSURE": {
+            "state": "not_triggered",
+            "reason": "Synthetic review context; requires independent validation",
+            "source_refs": [
+              "fixture://ml_dl/scope"
+            ]
+          }
+        }
+      },
+      "observation_overrides": {
+        "pending": [
+          "ML-SPLIT"
+        ],
+        "fail": []
+      },
+      "expected_mapper": "Review required",
+      "expected_review": "Hold"
+    }
+  ]
+}

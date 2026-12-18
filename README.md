@@ -23,6 +23,19 @@ Untuk memakai scaffold pada proyek sendiri, ikuti urutan ini.
 
 Adopsi disesuaikan dengan profil: agent dapat merekomendasikan N/A untuk check kondisional, disertai bukti dan batas scope; pemilik domain yang berwenang harus mengonfirmasi. [Aturan dan contoh](docs/examples/APPLICABILITY_OFFLINE.md).
 
+Untuk menyusun daftar awal berdasarkan profil, gunakan [usulan check profil offline](docs/examples/PROFILE_MAPPING_OFFLINE.md) dan [kontrak review approval manusia](docs/governance/APPROVAL_VERIFICATION.md). Hasilnya memerlukan review pemilik domain dan bukan inventory CI yang disetujui.
+
+## Contoh review proyek AI
+
+Tim dapat mencoba contoh sintetis untuk inference, agentic, harness, dan ML/DL: [konteks, pertanyaan engineer, acceptance dan evidence](docs/examples/PROFILE_REVIEW_EXAMPLES.md). Jalankan dari root repo dengan Python 3.9+:
+
+```sh
+review_dir="$(mktemp -d)"
+python3 tools/evaluation/verify_profile_reviews.py --output "$review_dir/profile-reviews.json"
+```
+
+Review ini memakai observasi fixture, bukan approval manusia atau evaluasi produk nyata. Pemetaan adalah daftar awal; pilih check berdasarkan perilaku, data, dan dampak proyek, lalu lengkapi dengan pemilik domain.
+
 ## Workflow agent dan skill portabel
 
 Mulai, resume, dan koordinasi proyek dengan [workflow agent](docs/governance/AGENT_WORKFLOW.md). Skill repo di `skills/` menyediakan entrypoint untuk [workflow](skills/sipandu-workflow/SKILL.md), [adaptasi dokumen](skills/sipandu-docs/SKILL.md), dan [konsistensi](skills/sipandu-consistency/SKILL.md); ikuti mekanisme discovery atau instalasi host yang dipakai tim. Skill ini melengkapi Context Circuit dan `sicepat-testing`, yang tetap dikelola terpisah.
